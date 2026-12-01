@@ -86,7 +86,7 @@ A category can pin a reading mode and orientation for everything on that shelf �
 
 ### Per-category update schedules
 
-Each category can set its own library-update interval, from daily to monthly. The shortest interval among the categories an entry belongs to wins. A category with no schedule follows the global one; a **subcategory** with no schedule of its own inherits its parent's interval, while one with a schedule keeps it. Deleting or moving a category falls back to the parent or global interval instead of silently stopping updates. Inheritance is on the current `master` build, not in stable 1.25.3.
+Each category can set its own library-update interval, from daily to monthly. The shortest interval among the categories an entry belongs to wins. A category with no schedule follows the global one; a **subcategory** with no schedule of its own inherits its parent's interval, while one with a schedule keeps it. Deleting or moving a category falls back to the parent or global interval instead of silently stopping updates. Inheritance arrived in 2.0.0.
 
 ## Smart categories
 
@@ -160,7 +160,7 @@ Merged entries are excluded from orphaned-download cleanup so their files are ne
 
 The **Feed** tab (Browse → Feed) shows the latest entries and saved searches from several sources in one stream. It can be hidden, moved to the front of Browse, and filtered to hide entries already in the library. Feed sources are saved searches, so a feed is built from searches you already trust.
 
-**Feed enhancements** (**Settings → Browse**, off by default, on `master`) adds local feed categories — long-press a feed row and use **Set category** — plus category chips, **Not in library**, **Unread**, genre filters, duplicate collapsing across feeds, a failed-feed summary with **Retry all**, and a **Suggested for you** strip built locally from your library and reading history. Nothing is fetched again for these features, and nothing is written back; with the switch off the Feed is unchanged.
+**Feed enhancements** (**Settings → Browse**, off by default, since 2.0.0) adds local feed categories — long-press a feed row and use **Set category** — plus category chips, **Not in library**, **Unread**, genre filters, duplicate collapsing across feeds, a failed-feed summary with **Retry all**, and a **Suggested for you** strip built locally from your library and reading history. Nothing is fetched again for these features, and nothing is written back; with the switch off the Feed is unchanged.
 
 ## History and statistics
 
@@ -188,7 +188,7 @@ Hyoukan/local/
     Notes.txt
 ```
 
-A folder containing only book files (EPUB, FB2 or TXT) is treated as a **book** series; a mixed folder is treated as a comic. FB2/TXT support is on the current `master` build, not in stable 1.25.3. You can override the entry type per entry ("Render as book" / "Render as comic") and the choice survives library updates. See [Files & formats](/hyoukan/reference/formats/) for the metadata fields.
+A folder containing only book files (EPUB, FB2 or TXT) is treated as a **book** series; a mixed folder is treated as a comic. FB2/TXT support arrived in 2.0.0. You can override the entry type per entry ("Render as book" / "Render as comic") and the choice survives library updates. See [Files & formats](/hyoukan/reference/formats/) for the metadata fields.
 
 ## What to do next
 

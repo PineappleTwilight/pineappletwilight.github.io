@@ -25,7 +25,7 @@ const BASE = '/hyoukan';
 const SITE = 'https://pineappletwilight.github.io';
 const REPO = 'https://github.com/PineappleTwilight/hyoukan';
 const SITE_REPO = 'https://github.com/PineappleTwilight/pineappletwilight.github.io';
-const VERSION = '1.25.3';
+const VERSION = '2.0.0';
 const UPDATED = 'November 2026';
 
 const nav = JSON.parse(fs.readFileSync(path.join(__dirname, 'wiki-nav.json'), 'utf8'));

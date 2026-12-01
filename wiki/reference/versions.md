@@ -7,8 +7,8 @@ description: What the version number means, how stable and beta differ, and what
 
 | Item | Value |
 |---|---|
-| **Version** | `1.25.3` |
-| **Released** | 4 November 2026 |
+| **Version** | `2.0.0` |
+| **Released** | 30 November 2026 |
 | **Minimum Android** | 8.0 (API 26) |
 | **Application ID** | `app.houri` |
 | **Licence** | Apache-2.0 |
@@ -17,7 +17,7 @@ The version name is semantic-ish: `major.minor.patch`. The preview build appends
 
 > [!NOTE]
 >
-> This wiki describes the behaviour at the reviewed `master` commit. Features still staged in the app's `RELEASE_NOTES.md` for the next version may be documented before they ship; they are **not** part of the stable 1.25.3 release until a version bump and a stable tag. Where a feature is new on `master`, the page says so.
+> This wiki describes the behaviour at the reviewed `master` commit, which is the `2.0.0` release. Work that lands on `master` afterwards may be documented before it ships; where a claim is not yet in a released version, the page says so and the table below stays the list of what has actually shipped.
 
 ## Channels
 
@@ -61,6 +61,21 @@ The `houri` name is a legacy identifier kept for upgrade and backup compatibilit
 - A different-signature install fails with "app not installed"; uninstall the old copy **after** taking a backup.
 
 ## Recent releases
+
+### 2.0.0 — 30 November 2026
+
+The largest release since the fork was renamed. Highlights:
+
+- **Library import** — rebuild a library from a MangaBaka export, one entry at a time, matching each entry to a source by hand. **Library interoperability** adds Kototoro, Usagi and Aniyomi import plus Kototoro/Usagi export; tracker accounts and app settings stay on the device.
+- **The WebGPU renderer is the default** for comics and novels wherever the device supports it, and it is no longer withheld from low-memory devices. The standard viewer remains the fallback, and the high-quality switch is the only thing that chooses between them.
+- **Novel plugins** — install a single-file `.js` text source from **Advanced → Novel plugins**. It runs in a sandboxed QuickJS context with no file, database or class access, and its chapters read in the book reader, illustrations included.
+- **Source health and extension stores** — a five-state verdict per source with a redacted, shareable report; more than one extension store; extensions that ship an APK update themselves.
+- **Books** — FB2 and TXT conversion, footnote popups, read-aloud, auto-scroll, highlights, word spacing and text outline, page-turn animations, a status line, and custom CSS that can now restyle the whole page rather than only its background.
+- **Upscaling no longer needs AI Translation** — native model upscaling runs on every build, with per-category defaults, prefetch ahead of the page you are reading, and your own ONNX models accepted after a runtime probe.
+- **Feed enhancements, scanlator priority and Komga options** — local feed categories, filters, suggestions and a retry summary; the scanlator-priority entry can move into the toolbar's ⋮ menu; the built-in Komga source gains the extension's chapter-title, separator and default-library settings.
+- **One memory budget for the whole app** — the reader's device tier now governs the image cache, decode limits and concurrency too, and the page cache is bounded by bytes as well as page count. The reader also stops pinning the display to its top refresh rate while you are only looking at a page.
+- **WebGPU on PowerVR** — the device-loss loop, black screens and pages that stalled until you re-entered the app are fixed at the pipeline level. Crash logs now carry a trace of the last GPU operations, so a black-screen report names the call that failed.
+- Long strips are no longer downsampled below the width your screen shows them at, and a brightness setting can no longer clamp a page to black.
 
 ### 1.25.3 — 4 November 2026
 
@@ -109,8 +124,9 @@ The full history is in [`CHANGELOG.md`](https://github.com/PineappleTwilight/hyo
 - **1.25.0 merged duplicate entries** under one source. Read state, history, categories and tracking move to the survivor.
 - **MangaDex's in-app client was removed.** Install the community extension; existing entries stay readable.
 - **The blacklist storage format changed to JSON.** Old entries keep working; the views read both encodings.
+- **Run SyncYomi once after updating to 2.0.0.** Entries restored from a backup were missing the favourite stamp the uploader requires, so chapter progress had not been leaving the device; one **Sync now** uploads the full library.
 - **Beta installs need one manual install** to move from the old debug-signed betas to the minified preview builds.
-- **WebGPU diagnostic strikes are scoped to the build** (on current `master`). A new version gets a fresh diagnostic record automatically. Strikes never demote the reader to the standard viewer; recoverable GPU loss is recovered in place.
+- **WebGPU diagnostic strikes are scoped to the build.** A new version gets a fresh diagnostic record automatically. Strikes never demote the reader to the standard viewer; recoverable GPU loss is recovered in place.
 
 ## Identifying a build
 

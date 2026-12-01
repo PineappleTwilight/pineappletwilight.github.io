@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -161,7 +161,7 @@
 </tbody></table></div>
 <p>Changing the level can affect performance and requires a force restart. Return to Minimal when you are done.</p>
 <h3 id="view-logs"><a class="anchor" href="#view-logs" aria-label="Link to this section">#</a>View logs</h3>
-<p><strong>Settings → Advanced → View logs</strong> browses the app&#39;s crash reports, dumps and logcat ring on-device. You can copy or share individual files. <strong>Clear logs</strong> wipes crash files, the ring and the system buffer.</p>
+<p><strong>Settings → Advanced → View logs</strong> browses the app&#39;s crash reports, dumps and logcat ring on-device. You can copy or share individual files. <strong>Clear logs</strong> deletes every <code>houri_*.log</code> file the viewer lists — crash reports, dump files and logcat captures — empties the in-memory ring and clears the Android log buffer, reporting &quot;Cleared <em>N</em> crash/dump files and <em>M</em> ring lines&quot;. Crash files are included, so the next crash report has no <em>Previous crash report</em> pointer.</p>
 <h3 id="dump-crash-logs"><a class="anchor" href="#dump-crash-logs" aria-label="Link to this section">#</a>Dump crash logs</h3>
 <p><strong>Settings → Advanced → Dump crash logs</strong> writes a shareable archive. It includes a short WebGPU session summary:</p>
 <ul>
@@ -326,18 +326,19 @@
 <li><code>WebGPU viewer declined:</code> — WebGPU cannot run on this device, or a previously dead device cannot be rebuilt.</li>
 <li><code>WebGPU viewer failed</code> — constructing the viewer threw.</li>
 </ul>
-<p>On current <code>master</code>, there are no accumulated-strike resets. Degraded sessions are diagnostic only and never cause fallback; a recoverable GPU loss rebuilds the device. A device left dead by a previous session is rebuilt before the next reader starts.</p>
+<p>There are no accumulated-strike resets. Degraded sessions are diagnostic only and never cause fallback; a recoverable GPU loss rebuilds the device. A device left dead by a previous session is rebuilt before the next reader starts.</p>
 <h3 id="the-screen-is-black-but-pages-are-decoding"><a class="anchor" href="#the-screen-is-black-but-pages-are-decoding" aria-label="Link to this section">#</a>The screen is black, but pages are decoding</h3>
 <p>This is a GPU/driver problem. Try:</p>
 <ol>
 <li>Update the app (the bundled Dawn runtime tracks upstream).</li>
 <li>Toggle the high-quality switch off and on.</li>
 <li>Try <strong>Fast rendering</strong>, or turn off <strong>Settings → Advanced → Reader → WebGPU tile cache</strong> (on by default). PowerVR devices take that cache-free path automatically.</li>
-<li>Disable <strong>ArtCNN</strong> and, on current <code>master</code> builds, <strong>Sharpening</strong>.</li>
+<li>Disable <strong>ArtCNN</strong> and <strong>Sharpening</strong>.</li>
+<li>If it went black after a device loss, wait: pages whose upload died with the device are queued again on the rebuilt one, so the chapter should start showing pages without your leaving it. On PowerVR devices the renderer stays in Compatibility mode and paces its uploads, and the session report in the log dump records the mode, the loss and the last GPU operations.</li>
 <li>Update: recent builds paint the page under the tiles every frame and require a real blit before the tile path can report &quot;covered&quot;, so a wrong answer can no longer leave the screen blank.</li>
 </ol>
 <h3 id="pages-are-blurry-or-downsampled"><a class="anchor" href="#pages-are-blurry-or-downsampled" aria-label="Link to this section">#</a>Pages are blurry or downsampled</h3>
-<p>The reader caps the uploaded page at what the panel can show, with zoom headroom, and scales further under memory pressure. That is deliberate: the alternative is a lost GPU device. Free memory or lower the preload counts.</p>
+<p>The reader caps the uploaded page at what the panel can show, with zoom headroom, and scales further under memory pressure. That is deliberate: the alternative is a lost GPU device. The cap never shrinks a page below the width your screen shows it at, so a long strip is not reduced and then scaled up again — if a page still looks soft, free memory or lower the preload counts.</p>
 <h3 id="a-page-is-stuck"><a class="anchor" href="#a-page-is-stuck" aria-label="Link to this section">#</a>A page is stuck</h3>
 <p>Tap it to retry. The reader&#39;s ladder retries a bounded number of times, then gives up and leaves a visible error page rather than spinning forever.</p>
 <h3 id="it-opens-at-the-wrong-page"><a class="anchor" href="#it-opens-at-the-wrong-page" aria-label="Link to this section">#</a>It opens at the wrong page</h3>

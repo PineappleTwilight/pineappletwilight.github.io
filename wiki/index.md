@@ -4,7 +4,7 @@ description: The complete guide to Hyoukan — a free, open-source manga and nov
 ---
 
 <section class="hero">
-  <div class="hero-eyebrow">Android 8.0+ · Apache-2.0 · v1.25.3</div>
+  <div class="hero-eyebrow">Android 8.0+ · Apache-2.0 · v2.0.0</div>
   <h1>Every kind of story,<br>one shelf.</h1>
   <p class="lede">Hyoukan is a free, open-source manga and novel reader for Android. It reads image chapters through a hardware-accelerated WebGPU renderer, opens EPUB books as real books, organises a library of thousands, and can translate and upscale pages entirely on your device — with no account and no content hosted by the app.</p>
   <div class="hero-actions">
@@ -118,7 +118,7 @@ Hyoukan keeps the entire Mihon and TachiyomiSY feature set, carries Komikku's ad
 
 | Item | Value |
 |---|---|
-| Latest stable | **1.25.3** (4 November 2026) |
+| Latest stable | **2.0.0** (30 November 2026) |
 | Beta channel | Published from every `master` push as `r<commitCount>` |
 | Minimum Android | 8.0 (API 26) |
 | Target / compile SDK | 36 / 37 |

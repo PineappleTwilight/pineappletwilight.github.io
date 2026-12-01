@@ -120,7 +120,7 @@ Under **Settings → Reader → WebGPU → Filter presets**, tap **Save current 
 
 > [!NOTE]
 >
-> Sharpening, filter presets and the −70% brightness floor are on the current `master` build, not in the stable 1.25.3 release.
+> Sharpening, filter presets and the −70% brightness floor all arrived in 2.0.0.
 
 **Fast rendering** skips the tile cache and draws pages directly. It is less sharp when zoomed and smoother on weak tablets. If page turns stutter, try Fast rendering before lowering image quality.
 

@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -283,6 +283,12 @@
 </tbody></table></div>
 <p>There is no analytics SDK in the standard release. Logs stay in app-private storage until you share them.</p>
 <p><strong>Source health diagnostics</strong> records failure counts in app-private preferences and never uploads them. The only way those records leave the device is the redacted report you choose to share; it carries source names and statuses, not library titles, URLs or reading history.</p>
+<h2 id="local-logs"><a class="anchor" href="#local-logs" aria-label="Link to this section">#</a>Local logs</h2>
+<p>Logs are a debugging aid, not telemetry: nothing here is uploaded, and the only way a log leaves the device is the share sheet on <strong>Settings → Advanced → View logs</strong>.</p>
+<p><strong>The ring is in memory.</strong> Every line the app logs is kept in a bounded ring so the tail survives a failure even when nothing crashed: about 2,000 lines or 4 MB on a normal device, 500 lines or 1 MB under 3 GB of RAM, with lines themselves truncated at 4,000 characters. It captures only at the <strong>log level</strong> you have set — warnings and errors at the default Minimal level, debug and verbose detail once you raise it — and nothing is written to disk until you ask for a dump.</p>
+<p><strong>Files appear only when you ask.</strong> A crash writes <code>houri_crash_&lt;timestamp&gt;.log</code> with the report, the diagnostics header and the logcat snapshot; <strong>Dump crash logs</strong> writes <code>houri_dump_*.log</code>, and writing the ring out produces <code>houri_logcat_*.log</code>. All of them sit in the app&#39;s cache directory. Crash rotation keeps the newest <strong>five</strong> crash files at <strong>2 MB</strong> each, so a crash loop cannot fill the disk.</p>
+<p><strong>Clear logs</strong> (in <strong>View logs</strong>) deletes every <code>houri_*.log</code> file the viewer lists — crash reports, dumps and logcat captures — empties the ring and clears the Android log buffer with <code>logcat -c</code>, reporting &quot;Cleared <em>N</em> crash/dump files and <em>M</em> ring lines&quot;. Crash files go too, so the next crash report starts with no <em>Previous crash report</em> pointer to compare against.</p>
+<p>Keep the log level at Minimal unless you are diagnosing something, and clear the log afterwards: a verbose log contains page titles, source names and URLs.</p>
 <h2 id="permissions"><a class="anchor" href="#permissions" aria-label="Link to this section">#</a>Permissions</h2>
 <p>Hyoukan requests permissions only for features you use:</p>
 <ul>
@@ -335,7 +341,7 @@
 </tr>
 <tr>
 <td>Logs</td>
-<td>App-private log folder</td>
+<td>App-private cache directory — <code>houri_*.log</code> crash, dump and logcat files; the ring itself is in memory</td>
 </tr>
 <tr>
 <td>Translation / upscale caches</td>
@@ -378,6 +384,7 @@
 <li class="toc-l2"><a href="#database-encryption">Database encryption</a></li>
 <li class="toc-l2"><a href="#encrypted-downloads-and-archives">Encrypted downloads and archives</a></li>
 <li class="toc-l2"><a href="#what-leaves-the-device">What leaves the device</a></li>
+<li class="toc-l2"><a href="#local-logs">Local logs</a></li>
 <li class="toc-l2"><a href="#permissions">Permissions</a></li>
 <li class="toc-l2"><a href="#backups-and-sync-are-sensitive">Backups and sync are sensitive</a></li>
 <li class="toc-l2"><a href="#data-locations">Data locations</a></li>

@@ -101,7 +101,7 @@ IDLE ──queueForDecode──▶ QUEUED ──worker pops──▶ DECODING �
 
 The invariant: a page is never in a state treated as "someone is already on it" while nothing is. `ensureDecoding` is the one producer; `requeueStuckPage` is the only thing allowed to break the tie.
 
-`ensureDecoding` is **one-shot**: it sets `wantedByRender` and queues at most once per shell. A failed shell is therefore never re-queued by the render walk; an `ErrorPage` is recovered by **tap**, not by re-demand. This is deliberate — otherwise a failing page becomes a frame-rate retry loop.
+`ensureDecoding` is **one-shot**: it sets `wantedByRender` and queues at most once per shell. A failed shell is therefore never re-queued by the render walk; an `ErrorPage` is recovered by **tap**, not by re-demand. This is deliberate — otherwise a failing page becomes a frame-rate retry loop. The exception is a GPU device loss: a page whose upload died with the device is put back on its **loading** placeholder and queued again on the rebuilt device, so a chapter keeps making progress by itself; a genuine decode failure still becomes an `ErrorPage`.
 
 ## Decode priority
 
@@ -183,7 +183,7 @@ Loading has a deadline (`STUCK_LOAD_DEADLINE_MS`): a page stranded at `LoadPage`
 
 A rebuilt device invalidates everything bound to the old one. `WebGpuViewer` carries a **device generation**: pages decoded before a rebuild are discarded instead of being submitted to the replacement device, and the pipeline caches, bind groups and font atlases are cleared as part of the rebuild. The device-lost check runs **before** `submitAndRelease`, and texture readback checks for loss before mapping, so a dead device is never submitted to or mapped. An uncaptured validation error counts as a failed frame (`errs=`).
 
-**A loss the callback never delivers is still a loss.** `DeviceLossSignal.isLostDeviceMessage` recognises native answers such as `4: [Device] is lost.`, a destroyed device and `device is lost`, and `WebGpuRenderer.noteObservedDeviceLoss` promotes them to the same idempotent loss event as the driver callback. The renderer first pumps `instance.processEvents()`, then rebuilds the device and re-decodes pages. The promotion applies to page-texture readback, frame errors and decode-upload errors; a destroyed buffer or lost surface alone is not a device loss. On PowerVR, a Vulkan-shaped device fault (`LOSS_REASON_OBSERVED`, `VK_ERROR_OUT_OF_DEVICE_MEMORY` or `DEVICE_LOST`) moves recovery to Dawn's OpenGLES backend when not already on GLES. The one-shot readback logs `tex=rgba=…` or `tex=map failed …`, stamped with `t=<ms>ms`, separating a black texture from a black composite; on PowerVR it samples the texture's top-left `(0, 0)`, and failed samples re-arm a few times. The session report records `lastLoss=<seconds>s <source>: <message>`.
+**A loss the callback never delivers is still a loss.** `DeviceLossSignal.isLostDeviceMessage` recognises native answers such as `4: [Device] is lost.`, a destroyed device and `device is lost`, and `WebGpuRenderer.noteObservedDeviceLoss` promotes them to the same idempotent loss event as the driver callback. The renderer first pumps `instance.processEvents()`, then rebuilds the device and re-decodes pages. The promotion applies to page-texture readback, frame errors and decode-upload errors; a destroyed buffer or lost surface alone is not a device loss. On PowerVR a Vulkan-shaped device fault (`LOSS_REASON_OBSERVED`, `VK_ERROR_OUT_OF_DEVICE_MEMORY` or `DEVICE_LOST`) is answered by rebuilding the device **in Compatibility mode** — `core-features-and-limits` is not requested for that adapter — and the bundled Dawn has no OpenGLES backend, so an adapter request for one falls back to Vulkan. The one-shot readback logs `tex=rgba=…` or `tex=map failed …`, stamped with `t=<ms>ms`, separating a black texture from a black composite; on PowerVR it samples the texture's top-left `(0, 0)`, and failed samples re-arm a few times. The session report records `lastLoss=<seconds>s <source>: <message>`.
 
 **Recovery is bounded:**
 
@@ -193,9 +193,9 @@ A rebuilt device invalidates everything bound to the old one. `WebGpuViewer` car
 - A failed recovery self-retries once per cooldown.
 - A recovery that loses its device at birth reports failure rather than returning true.
 
-A wedged display surface has its own ladder: rebuild the surface, restart the GPU stack with a fresh Dawn instance and device, switch the adapter to the OpenGLES backend, and only then give up for the session. The surface uses the driver-reported format, waits a frame before its first image request after a reconfiguration, and is closed in `WebGpuViewer.destroy()` before the activity dies so the next session cannot inherit it. A session that recovers names the step that saved it in the log. A dead device from a previous session is rebuilt at the next reader open: `WebGpuProvider` calls `WebGpuRenderer.reinit()` before deciding the renderer is unavailable.
+A wedged display surface has its own ladder: rebuild the surface, restart the GPU stack with a fresh Dawn instance and device, ask for the OpenGLES backend, and only then give up for the session. The bundled Dawn has no OpenGLES backend, so that rung falls back to Vulkan and effectively restarts the device again. The surface uses the driver-reported format, waits a frame before its first image request after a reconfiguration, and is closed in `WebGpuViewer.destroy()` before the activity dies so the next session cannot inherit it. A session that recovers names the step that saved it in the log. A dead device from a previous session is rebuilt at the next reader open: `WebGpuProvider` calls `WebGpuRenderer.reinit()` before deciding the renderer is unavailable.
 
-**Device upgrades itself to core.** If the adapter lists `core-features-and-limits`, the library requests it; Compatibility mode only added restrictions and produced silent black frames when a pipeline exceeded one of them. A driver that lists the feature but rejects the request retries compat-only.
+**Device upgrades itself to core, with one exception.** If the adapter lists `core-features-and-limits`, the library requests it; Compatibility mode only added restrictions and produced silent black frames when a pipeline exceeded one of them. A driver that lists the feature but rejects the request retries compat-only. The PowerVR Vulkan adapter never asks: `DriverWorkaroundPolicy.needsCompatibilityDevice` keeps it in Compatibility mode at startup and after every rebuild — the upgraded device is exactly what was dying on those drivers.
 
 ## Fallback and health
 
@@ -205,7 +205,7 @@ A wedged display surface has its own ladder: rebuild the surface, restart the GP
 2. WebGPU cannot run on this device at all: the renderer cannot initialise, or a previously dead device cannot be rebuilt after `reinit()`.
 3. Constructing the viewer threw.
 
-Reasons 2–3 are logged, both on the `ViewerRegistry` line and in the in-app log. A bad session history is not a gate: `WebGpuHealth` cannot change which viewer opens. A recoverable GPU loss is answered by rebuilding the device and re-decoding pages, not by demoting the reader; on PowerVR a Vulkan-shaped fault can move recovery to the OpenGLES backend.
+Reasons 2–3 are logged, both on the `ViewerRegistry` line and in the in-app log. A bad session history is not a gate: `WebGpuHealth` cannot change which viewer opens. A recoverable GPU loss is answered by rebuilding the device and re-decoding pages, not by demoting the reader; on PowerVR that rebuild stays in Compatibility mode.
 
 A **strike** is a diagnostic session verdict, not a sample at exit. `sessionVerdict` checks, in order:
 
@@ -227,7 +227,7 @@ The reader sizes itself to the device and to live pressure.
 - **Pressure** is ROOMY / TIGHT / CRITICAL, derived from the system verdict, Java heap headroom and available memory.
 - **Headroom is `availMem - threshold`**, not `availMem`; swap makes the raw number lie.
 - The **page cache is bounded by bytes and by page count**. `decodedBytes` is a measurement set at adoption, including the mip chain.
-- The **pixel ceiling** is the tighter of the device tier and the panel (`displayPixels * 4`, floored at 2 MP). Pages above it are downsampled before upload.
+- The **pixel ceiling** is the tighter of the device tier and the panel (`displayPixels * 4`, floored at 2 MP). Pages above it are downsampled before upload — but never below the display's **fit width**, so a long strip is not shrunk to a width the screen then has to upscale again; the byte budget, not the pixel count, is the real memory guard. Wide pages that genuinely exceed the panel still downsample as before, and every decision is logged with its numbers (original size, panel width, fit floor, final size).
 - The **drawn page and anchor are never evicted**, even under a tight budget; the cache stops at "visible window plus what fits".
 - Eviction is distance-based, with drawn-page immunity and preload-window membership; ties prefer the cheaper page, then oldest insertion.
 
@@ -248,6 +248,8 @@ Recovery from a shrink needs **all three**: a 12 s cooldown, ROOMY pressure, and
 ```
 cacheSize = 1 + preloadAhead + preloadBehind + (dualPage ? 3 : 1)
 ```
+
+scaled by pressure (ROOMY: as-is; TIGHT: ×2/3; CRITICAL: ÷3) and **never below the window the render walk demands** — `1 + min(preloadAhead, 1) + min(preloadBehind, 1) + (dualPage ? 3 : 1)`. A floor smaller than that window is what produced the 2026-11-30 eviction loop: at preload 1/1 under TIGHT pressure the cache held two pages against a three-page demand, so every new shell was evicted at birth and no decode was ever queued.
 
 - `evictFarthestPage` measures distance by chapter/index arithmetic, never by walking the cache chain.
 - Drawn pages are immune; preload-window pages survive while anything outside exists.

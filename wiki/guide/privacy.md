@@ -100,6 +100,18 @@ There is no analytics SDK in the standard release. Logs stay in app-private stor
 
 **Source health diagnostics** records failure counts in app-private preferences and never uploads them. The only way those records leave the device is the redacted report you choose to share; it carries source names and statuses, not library titles, URLs or reading history.
 
+## Local logs
+
+Logs are a debugging aid, not telemetry: nothing here is uploaded, and the only way a log leaves the device is the share sheet on **Settings → Advanced → View logs**.
+
+**The ring is in memory.** Every line the app logs is kept in a bounded ring so the tail survives a failure even when nothing crashed: about 2,000 lines or 4 MB on a normal device, 500 lines or 1 MB under 3 GB of RAM, with lines themselves truncated at 4,000 characters. It captures only at the **log level** you have set — warnings and errors at the default Minimal level, debug and verbose detail once you raise it — and nothing is written to disk until you ask for a dump.
+
+**Files appear only when you ask.** A crash writes `houri_crash_<timestamp>.log` with the report, the diagnostics header and the logcat snapshot; **Dump crash logs** writes `houri_dump_*.log`, and writing the ring out produces `houri_logcat_*.log`. All of them sit in the app's cache directory. Crash rotation keeps the newest **five** crash files at **2 MB** each, so a crash loop cannot fill the disk.
+
+**Clear logs** (in **View logs**) deletes every `houri_*.log` file the viewer lists — crash reports, dumps and logcat captures — empties the ring and clears the Android log buffer with `logcat -c`, reporting "Cleared *N* crash/dump files and *M* ring lines". Crash files go too, so the next crash report starts with no *Previous crash report* pointer to compare against.
+
+Keep the log level at Minimal unless you are diagnosing something, and clear the log afterwards: a verbose log contains page titles, source names and URLs.
+
 ## Permissions
 
 Hyoukan requests permissions only for features you use:
@@ -134,7 +146,7 @@ A `.tachibk` backup with **Source settings** or **Private settings** contains lo
 | Preferences | App-private SharedPreferences |
 | Downloads | The chosen storage location |
 | Covers / image cache | App-private cache |
-| Logs | App-private log folder |
+| Logs | App-private cache directory — `houri_*.log` crash, dump and logcat files; the ring itself is in memory |
 | Translation / upscale caches | App-private cache |
 
 Clearing app data removes all of it, including the database. Take a backup first.

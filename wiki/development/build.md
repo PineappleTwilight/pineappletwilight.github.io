@@ -180,7 +180,7 @@ Write for someone deciding whether to update: what changed for them, not which f
 
 ## Versioning
 
-`versionName` is semantic-ish (`1.25.3`); the preview build appends the commit count (`-<count>`). The beta channel compares against that count, so every master push is a distinct update.
+`versionName` is semantic-ish (`2.0.0`); the preview build appends the commit count (`-<count>`). The beta channel compares against that count, so every master push is a distinct update.
 
 ## A local release build
 

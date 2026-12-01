@@ -150,8 +150,8 @@ This is the map of **More → Settings**. Rows are grouped as they appear; a row
 - **ArtCNN upscaling** — sharper zoomed tiles, more battery.
 - **Fast rendering** — skip the tile cache for weak tablets.
 - **Brightness** (−70–100%), **Contrast** (0–200%).
-- **Sharpening** — unsharp mask, 0–200%, live (on `master`).
-- **Filter presets** — save and reapply named looks; see [Calibrate the reader](/hyoukan/tutorials/calibrate-the-reader/#step-8-save-a-filter-preset) (on `master`).
+- **Sharpening** — unsharp mask, 0–200%, live (since 2.0.0).
+- **Filter presets** — save and reapply named looks; see [Calibrate the reader](/hyoukan/tutorials/calibrate-the-reader/#step-8-save-a-filter-preset) (since 2.0.0).
 - **HLG tone mapping** and **HLG exposure**.
 - **Color LUT preset** and **LUT intensity**.
 - **Custom LUT file** — `.cube` or madVR `.3dlut`.
@@ -192,7 +192,7 @@ This is the map of **More → Settings**. Rows are grouped as they appear; a row
 
 ## Book reading
 
-- **Import books** — copy EPUB, FB2 or TXT files into a new local-source folder (FB2/TXT on `master`, not in stable 1.25.3).
+- **Import books** — copy EPUB, FB2 or TXT files into a new local-source folder (FB2/TXT since 2.0.0).
 - **Reading appearance** — the full typography and behaviour sheet (also available in the reader).
 
 ## Downloads
@@ -257,14 +257,14 @@ This is the map of **More → Settings**. Rows are grouped as they appear; a row
 
 - **Sources** group.
 - **Suggestions** — show, expand, overflow, Home button.
-- **Show scanlator priority** — show the entry-page **Scanlator priority** entry; on by default (on `master`).
-- **Scanlator priority in overflow** — move **Scanlator priority** into the toolbar's ⋮ menu; off by default, requires **Show scanlator priority** (on `master`).
+- **Show scanlator priority** — show the entry-page **Scanlator priority** entry; on by default (since 2.0.0).
+- **Scanlator priority in overflow** — move **Scanlator priority** into the toolbar's ⋮ menu; off by default, requires **Show scanlator priority** (since 2.0.0).
 - **Sequels & prequels**.
 - **Edit categories** / **Filter sources in categories**.
 - **Replace latest button** — custom browse view.
 - **Local source hidden folders**.
 - **Feed** — hide tab, tab position, hide entries already in library.
-- **Feed enhancements** — local Feed categories, filters, duplicate collapsing, failure summary and suggestions; off by default (on `master`); see [Feed](/hyoukan/guide/library/#the-feed).
+- **Feed enhancements** — local Feed categories, filters, duplicate collapsing, failure summary and suggestions; off by default (since 2.0.0); see [Feed](/hyoukan/guide/library/#the-feed).
 - **Extension stores**.
 - **Extensions**.
 - **Allowed content warnings** — Safe, Mixed, NSFW.
@@ -286,8 +286,8 @@ This is the map of **More → Settings**. Rows are grouped as they appear; a row
 - **Delete all downloads**.
 - **Export → Library List (CSV)**.
 - **Export database**.
-- **Library imports → Import a library export** — match entries from a MangaBaka export to sources; with **Library interoperability** on, also import Kototoro, Usagi or Aniyomi exports (on `master`); see [Library imports](/hyoukan/guide/library-imports/).
-- **Library interoperability** — off by default; import Kototoro/Usagi `.bk.zip` backups and Aniyomi `.tachibk` backups through Library imports, and export **Export to Kototoro** / **Export to Usagi** backups (on `master`).
+- **Library imports → Import a library export** — match entries from a MangaBaka export to sources; with **Library interoperability** on, also import Kototoro, Usagi or Aniyomi exports (since 2.0.0); see [Library imports](/hyoukan/guide/library-imports/).
+- **Library interoperability** — off by default; import Kototoro/Usagi `.bk.zip` backups and Aniyomi `.tachibk` backups through Library imports, and export **Export to Kototoro** / **Export to Usagi** backups (since 2.0.0).
 
 ## Security
 
@@ -416,13 +416,13 @@ This is the map of **More → Settings**. Rows are grouped as they appear; a row
 - **Custom hardware bitmap threshold**.
 - **Use legacy decoder for long strip reader**.
 - **Use high quality renderer (WebGPU)**.
-- **WebGPU tile cache** — on by default; off uses the cache-free path for GPUs that show black or flickering pages (on `master`).
+- **WebGPU tile cache** — on by default; off uses the cache-free path for GPUs that show black or flickering pages (since 2.0.0).
 - **Match double-page heights**.
 - **Custom display profile**.
 
 **Plugin sources**
 
-- **Novel plugins** — import and manage sandboxed `.js` novel sources (on `master`); see [Novel plugins](/hyoukan/guide/novel-plugins/).
+- **Novel plugins** — import and manage sandboxed `.js` novel sources (since 2.0.0); see [Novel plugins](/hyoukan/guide/novel-plugins/).
 
 **Extensions**
 

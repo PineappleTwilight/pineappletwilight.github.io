@@ -13,7 +13,7 @@ SQLDelight sources live in `data/src/main/sqldelight/tachiyomi/`:
 - `view/*.sq` — views.
 - `migrations/*.sqm` — schema migrations, currently through `69.sqm`.
 
-There are **21 tables** and **4 views**.
+There are **21 tables** and **4 views**. Not everything is a table: novel plugin scripts are files under `files/novel_plugins/`, library import sessions are `files/library_imports/sessions.json`, and custom covers are image files — the database still holds their library rows. See [Novel plugins](/hyoukan/guide/novel-plugins/), [Library imports](/hyoukan/guide/library-imports/) and [Custom covers](#custom-covers).
 
 ### Core tables
 

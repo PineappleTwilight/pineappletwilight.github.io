@@ -20,7 +20,7 @@ Hyoukan treats text as a first-class reading format. An `.epub` is not rendered 
 | **Plain text web novels** | A source that returns `Kind.PLAIN` text pages |
 | **Downloaded EPUBs** | Stored with the chapter and opened from disk, no network needed |
 
-FB2 and TXT support is on the current `master` build, not in the stable 1.25.3 release. Nothing is uploaded when either format is read.
+FB2 and TXT support arrived in 2.0.0. Nothing is uploaded when either format is read.
 
 A book's chapter list is one library chapter per file in the library, but inside the reader the book's own spine is the unit of navigation. A five-hundred-file novel opens immediately because only the current section is read; the rest are loaded as you approach them.
 
@@ -89,6 +89,8 @@ The chapter selector in the bottom bar becomes the book's contents list while a 
 
 The tri-states matter: `null` means *follow the publisher*. A default of "off" would silently restyle a book that depends on its own CSS, and it could not be undone by the book.
 
+Typography reaches an open document as you change it: **word spacing** and **text outline** apply live like the other controls, and **Show images** applies in both directions without reopening the chapter — turning it off removes illustrations before they load, turning it back on rebuilds the visible page from the original markup at the same reading position.
+
 ### Colours
 
 - **Page colour** and **text colour**, with the text colour auto-derived for contrast when you pick a page colour.
@@ -111,7 +113,7 @@ Drops the book's own stylesheets and keeps the reader's. This is the escape hatc
 
 ### Custom CSS and JavaScript
 
-- **Custom CSS** (on by default, empty by default) is injected as the document's last stylesheet, so `!important` ties fall your way. It can only restyle; it cannot remove content.
+- **Custom CSS** (on by default, empty by default) is injected as the document's last stylesheet. While a non-blank sheet is active the reader's own stylesheet yields the page's content to it — no per-element ladder, no paragraph-margin pair, and no `!important` on colour, line height, tracking, alignment or family — so a pasted site stylesheet reproduces its quote frames, notice boxes and coloured notes. The page frame stays the reader's: base size, background, reader margins and the image clamp. Custom CSS can restyle the page; it cannot remove content.
 - **Custom JavaScript** is off by default and carries a security note: an injected script runs with the reader's trust inside every downloaded book. When enabled, it is injected after the reader bridge, so `window.KmkReader` exists.
 
 CSS changes apply live. JavaScript changes apply on the next page turned, because re-running code on every keystroke would double-register listeners.

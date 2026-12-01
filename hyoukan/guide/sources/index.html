@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -205,7 +205,7 @@
 <td>Uses <code>PackageInstaller</code> sessions directly.</td>
 </tr>
 </tbody></table></div>
-<p>Automatic extension updates can run every 6 or 12 hours, daily or weekly. Only the Private and Shizuku installers can update in the background; the others require the user to confirm each install.</p>
+<p>Automatic extension updates can run every 6 or 12 hours, daily or weekly. Only the Private and Shizuku installers can update in the background; the others require the user to confirm each install. <strong>Update all</strong> installs the pending updates one at a time with a short pause between them, so a catalog of hundreds does not put every download and install session in flight at once — each row still shows its own progress, and one failure does not start a hundred siblings.</p>
 <p>If an install fails, the Extensions screen records the reason — signature mismatch, incompatible API level, storage, permission or a package conflict.</p>
 <h2 id="content-warnings"><a class="anchor" href="#content-warnings" aria-label="Link to this section">#</a>Content warnings</h2>
 <p>Extensions are classified <strong>Safe</strong>, <strong>Mixed</strong> or <strong>NSFW</strong>. A single extension can carry more than one label because its sources may differ. Under <strong>Settings → Browse → Allowed content warnings</strong> you choose which labels you accept; sources whose labels you reject are hidden everywhere, not just in Browse.</p>
@@ -228,7 +228,7 @@
 <li><strong>Default libraries</strong> — empty means <strong>All libraries</strong>; choosing libraries narrows browsing to them. <strong>Reload libraries</strong> fetches the server&#39;s library list for the selection. Stored under <code>Default libraries</code>.</li>
 </ul>
 <p>The source browses libraries, series and books; comics read as image pages, EPUBs open in the book reader, and reading progress syncs through the Komga tracker. The app&#39;s HTTP client uses the system DNS on purpose so IP-addressed servers work, and never sends credentials to a host that did not issue the challenge.</p>
-<p>The Keiyoushi-ported <strong>Chapter title format</strong>, <strong>Scanlator name separator</strong>, <strong>Default libraries</strong> and <strong>Reload libraries</strong> options are on current <code>master</code>. These settings use Keiyoushi Komga&#39;s own keys. With <a href="#delegated-sources">delegated sources</a>, values already set in an installed Komga extension apply to the built-in source unchanged.</p>
+<p>The Keiyoushi-ported <strong>Chapter title format</strong>, <strong>Scanlator name separator</strong>, <strong>Default libraries</strong> and <strong>Reload libraries</strong> options arrived in 2.0.0. These settings use Keiyoushi Komga&#39;s own keys. With <a href="#delegated-sources">delegated sources</a>, values already set in an installed Komga extension apply to the built-in source unchanged.</p>
 <h2 id="e-hentai-exhentai"><a class="anchor" href="#e-hentai-exhentai" aria-label="Link to this section">#</a>E-Hentai / ExHentai</h2>
 <p>The E-Hentai source is a full client:</p>
 <ul>
@@ -250,7 +250,7 @@
 <li>Each subfolder becomes an entry; each file or subfolder inside it becomes a chapter.</li>
 <li><code>cover.jpg</code>, <code>details.json</code> and <code>ComicInfo.xml</code> are read when present.</li>
 <li>Hidden folders are ignored unless <strong>Settings → Browse → Local source hidden folders</strong> is on.</li>
-<li><code>.epub</code>, <code>.fb2</code> and <code>.txt</code> files become book chapters; a folder containing only books is detected as a book series. FB2/TXT conversion is on the current <code>master</code> build, not in stable 1.25.3.</li>
+<li><code>.epub</code>, <code>.fb2</code> and <code>.txt</code> files become book chapters; a folder containing only books is detected as a book series. FB2/TXT conversion arrived in 2.0.0.</li>
 <li>CBZ, CBR, ZIP, RAR and 7z archives are read through the native archive layer.</li>
 </ul>
 <p>See <a href="/hyoukan/reference/formats/">Files &amp; formats</a> for the folder layout and metadata schema.</p>

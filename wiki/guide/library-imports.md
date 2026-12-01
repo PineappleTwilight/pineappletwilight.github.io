@@ -3,7 +3,7 @@ title: Library imports
 description: Turn another service's library export into Hyoukan entries, matched to sources one at a time.
 ---
 
-**Library imports** takes an export from another service and lets you rebuild a library from it, one entry at a time. It is on the current `master` build, not in the stable 1.25.3 release.
+**Library imports** takes an export from another service and lets you rebuild a library from it, one entry at a time. It arrived in 2.0.0.
 
 > [!NOTE]
 >
@@ -19,7 +19,7 @@ A file that cannot be parsed reports "That file is not a readable library export
 
 ## What a session shows
 
-Each row is a **shell**, not a library entry: it carries metadata from the export but has no chapters and cannot be opened or read. A row shows the cover, title, author, chapter progress against the total, and publication status. Pending rows say "Tap to choose a source"; done rows are dimmed, and imported ones get a check.
+Each row is a **shell**, not a library entry: it carries metadata from the export but has no chapters and cannot be opened or read. A row shows the cover, title, author, chapter progress against the total, and publication status. If the first cover URL fails to load, the shell tries the entry's alternate cover before falling back to a placeholder, so an import does not end up with a wall of blank tiles. Pending rows say "Tap to choose a source"; done rows are dimmed, and imported ones get a check.
 
 - **Skip this entry** sets a row aside; **Move back to pending** restores it.
 - Long-press a row to open the original series URL in a browser, if the export contains one.

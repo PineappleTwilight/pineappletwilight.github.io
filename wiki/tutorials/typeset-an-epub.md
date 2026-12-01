@@ -102,7 +102,7 @@ If text becomes invisible, the page and text colours are probably both dark. Res
 Some books hardcode pixel font sizes, fixed page widths or paper-tuned spacing. Two tools, in order of preference:
 
 1. **Ignore publisher styles** — drops the book's stylesheets and keeps the reader's. Inline `style` attributes survive on purpose; the switch is about stylesheets, not rewriting the markup.
-2. **Custom CSS** — injected as the document's last stylesheet, so normal cascade ties fall your way.
+2. **Custom CSS** — injected as the document's last stylesheet. While a non-blank sheet is active the reader's own content rules yield to it, so your colour, line-height, tracking, alignment, family and paragraph-margin declarations win; the page frame (base size, background, reader margins, image clamp) stays the reader's.
 
 For a book that resists both, add `!important` to the specific declarations.
 

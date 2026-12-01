@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -161,7 +161,7 @@
 <td>Stored with the chapter and opened from disk, no network needed</td>
 </tr>
 </tbody></table></div>
-<p>FB2 and TXT support is on the current <code>master</code> build, not in the stable 1.25.3 release. Nothing is uploaded when either format is read.</p>
+<p>FB2 and TXT support arrived in 2.0.0. Nothing is uploaded when either format is read.</p>
 <p>A book&#39;s chapter list is one library chapter per file in the library, but inside the reader the book&#39;s own spine is the unit of navigation. A five-hundred-file novel opens immediately because only the current section is read; the rest are loaded as you approach them.</p>
 <p>DRM-locked books are detected and refused with an explanation. Font obfuscation (<code>http://www.idpf.org/2007/embed</code>) is not DRM and is ignored, because the text is still readable.</p>
 <h2 id="getting-books-into-the-library"><a class="anchor" href="#getting-books-into-the-library" aria-label="Link to this section">#</a>Getting books into the library</h2>
@@ -262,6 +262,7 @@
 </tr>
 </tbody></table></div>
 <p>The tri-states matter: <code>null</code> means <em>follow the publisher</em>. A default of &quot;off&quot; would silently restyle a book that depends on its own CSS, and it could not be undone by the book.</p>
+<p>Typography reaches an open document as you change it: <strong>word spacing</strong> and <strong>text outline</strong> apply live like the other controls, and <strong>Show images</strong> applies in both directions without reopening the chapter — turning it off removes illustrations before they load, turning it back on rebuilds the visible page from the original markup at the same reading position.</p>
 <h3 id="colours"><a class="anchor" href="#colours" aria-label="Link to this section">#</a>Colours</h3>
 <ul>
 <li><strong>Page colour</strong> and <strong>text colour</strong>, with the text colour auto-derived for contrast when you pick a page colour.</li>
@@ -280,7 +281,7 @@
 <p>Drops the book&#39;s own stylesheets and keeps the reader&#39;s. This is the escape hatch for books that hardcode pixel font sizes, page-width boxes or paper-tuned spacing. Inline <code>style</code> attributes survive on purpose; the switch is about stylesheets, not about rewriting the book&#39;s markup.</p>
 <h3 id="custom-css-and-javascript"><a class="anchor" href="#custom-css-and-javascript" aria-label="Link to this section">#</a>Custom CSS and JavaScript</h3>
 <ul>
-<li><strong>Custom CSS</strong> (on by default, empty by default) is injected as the document&#39;s last stylesheet, so <code>!important</code> ties fall your way. It can only restyle; it cannot remove content.</li>
+<li><strong>Custom CSS</strong> (on by default, empty by default) is injected as the document&#39;s last stylesheet. While a non-blank sheet is active the reader&#39;s own stylesheet yields the page&#39;s content to it — no per-element ladder, no paragraph-margin pair, and no <code>!important</code> on colour, line height, tracking, alignment or family — so a pasted site stylesheet reproduces its quote frames, notice boxes and coloured notes. The page frame stays the reader&#39;s: base size, background, reader margins and the image clamp. Custom CSS can restyle the page; it cannot remove content.</li>
 <li><strong>Custom JavaScript</strong> is off by default and carries a security note: an injected script runs with the reader&#39;s trust inside every downloaded book. When enabled, it is injected after the reader bridge, so <code>window.KmkReader</code> exists.</li>
 </ul>
 <p>CSS changes apply live. JavaScript changes apply on the next page turned, because re-running code on every keystroke would double-register listeners.</p>

@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -124,7 +124,7 @@
 </nav>
       <article class="prose">
         <h1>Novel plugins</h1><p class="page-lede">Sandboxed JavaScript novel sources — installation, the QuickJS sandbox, limits and the author contract.</p>
-        <p>A <strong>novel plugin</strong> is a single JavaScript file that adds a text source. Plugin sources appear in Browse like ordinary sources, and their chapters open in the book reader. Plugin support is on the current <code>master</code> build, not in the stable 1.25.3 release.</p>
+        <p>A <strong>novel plugin</strong> is a single JavaScript file that adds a text source. Plugin sources appear in Browse like ordinary sources, and their chapters open in the book reader. Plugin support arrived in 2.0.0.</p>
 <blockquote class="callout callout-warning"><p class="callout-title">Warning</p>
 <p>Plugins are code from wherever you got the file. The sandbox limits what that code can reach, but there is no signature check, repository review or content warning for plugins. Install only files from a source you trust.</p>
 </blockquote>
@@ -136,11 +136,13 @@
 <li>Plugins are stored in app-private <code>files/novel_plugins/&lt;id&gt;.js</code>. That directory is the source of truth: a file copied there appears without any bookkeeping, and a file removed from disk disappears on the next scan, without a restart.</li>
 <li><strong>Delete plugin</strong> removes the file. Library entries remain but stop updating until the plugin is reinstalled; the same <code>@id</code> yields the same source id, so reimporting keeps those rows.</li>
 </ul>
+<p>A <strong>?</strong> button in the Novel plugins app bar opens this guide in your browser; long-press it for its tooltip.</p>
 <h2 id="the-sandbox"><a class="anchor" href="#the-sandbox" aria-label="Link to this section">#</a>The sandbox</h2>
 <p>Every plugin method call runs in a <strong>fresh QuickJS context</strong> that is closed when the call finishes. The script has no filesystem, database or class access and no direct network API. The only injected object is <code>host</code>, with <code>fetch(url)</code>, <code>postJson(url, body)</code>, <code>postForm(url, body)</code>, <code>log(message)</code> and <code>now()</code>; <code>console.log</code> is routed to the same host log. There is no <code>fetch</code> global, no <code>require</code> and no DOM.</p>
 <p>Calls are synchronous. Response bodies are capped at <strong>8 MiB</strong>, scripts at <strong>2 MiB</strong>, and URLs at <strong>8,192 characters</strong> beginning with <code>http</code>. Requests go through the app&#39;s own HTTP client, so they inherit its cookies, user agent and Cloudflare handling. The URL check is a prefix test, not a host allowlist.</p>
 <h2 id="using-a-plugin-source"><a class="anchor" href="#using-a-plugin-source" aria-label="Link to this section">#</a>Using a plugin source</h2>
 <p>A plugin implements the same source and text-source contracts as a Kotlin source, so browse, search, library updates, tracking, downloads and the book reader work without special handling. Browse results end when a page returns an empty list. If a plugin is deleted, a stub remains so its library rows still explain themselves.</p>
+<p>Chapters can mix prose and illustrations: images in ordinary HTML resolve relative to the chapter&#39;s URL, and a document that is nothing but an HTTP(S) image URL renders as that image instead of printing the URL. Whether illustrations are shown follows the book reader&#39;s <strong>Show images</strong> switch, which applies without reopening the chapter.</p>
 <h2 id="for-plugin-authors"><a class="anchor" href="#for-plugin-authors" aria-label="Link to this section">#</a>For plugin authors</h2>
 <p>Declare the header directives, then export methods from <code>module.exports</code>:</p>
 <div class="table-wrap"><table>

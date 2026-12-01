@@ -54,7 +54,7 @@ Four installers are available under **Settings → Advanced → Extensions → I
 | **Legacy** | Install unknown apps | No | The classic session installer with the Android install UI. |
 | **Package installer** | Install unknown apps | No | Uses `PackageInstaller` sessions directly. |
 
-Automatic extension updates can run every 6 or 12 hours, daily or weekly. Only the Private and Shizuku installers can update in the background; the others require the user to confirm each install.
+Automatic extension updates can run every 6 or 12 hours, daily or weekly. Only the Private and Shizuku installers can update in the background; the others require the user to confirm each install. **Update all** installs the pending updates one at a time with a short pause between them, so a catalog of hundreds does not put every download and install session in flight at once — each row still shows its own progress, and one failure does not start a hundred siblings.
 
 If an install fails, the Extensions screen records the reason — signature mismatch, incompatible API level, storage, permission or a package conflict.
 
@@ -89,7 +89,7 @@ Komga is a self-hosted comic/manga/ebook server. Configure it from **Browse → 
 
 The source browses libraries, series and books; comics read as image pages, EPUBs open in the book reader, and reading progress syncs through the Komga tracker. The app's HTTP client uses the system DNS on purpose so IP-addressed servers work, and never sends credentials to a host that did not issue the challenge.
 
-The Keiyoushi-ported **Chapter title format**, **Scanlator name separator**, **Default libraries** and **Reload libraries** options are on current `master`. These settings use Keiyoushi Komga's own keys. With [delegated sources](#delegated-sources), values already set in an installed Komga extension apply to the built-in source unchanged.
+The Keiyoushi-ported **Chapter title format**, **Scanlator name separator**, **Default libraries** and **Reload libraries** options arrived in 2.0.0. These settings use Keiyoushi Komga's own keys. With [delegated sources](#delegated-sources), values already set in an installed Komga extension apply to the built-in source unchanged.
 
 ## E-Hentai / ExHentai
 
@@ -115,7 +115,7 @@ The local source is the only way to read files you already own without a server.
 - Each subfolder becomes an entry; each file or subfolder inside it becomes a chapter.
 - `cover.jpg`, `details.json` and `ComicInfo.xml` are read when present.
 - Hidden folders are ignored unless **Settings → Browse → Local source hidden folders** is on.
-- `.epub`, `.fb2` and `.txt` files become book chapters; a folder containing only books is detected as a book series. FB2/TXT conversion is on the current `master` build, not in stable 1.25.3.
+- `.epub`, `.fb2` and `.txt` files become book chapters; a folder containing only books is detected as a book series. FB2/TXT conversion arrived in 2.0.0.
 - CBZ, CBR, ZIP, RAR and 7z archives are read through the native archive layer.
 
 See [Files & formats](/hyoukan/reference/formats/) for the folder layout and metadata schema.

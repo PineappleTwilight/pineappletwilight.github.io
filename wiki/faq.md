@@ -86,11 +86,11 @@ Most extension errors mean the site changed and the extension has not caught up.
 
 ### Why did the reader fall back to the standard viewer?
 
-On current `master`, the WebGPU viewer declines for three reasons, in order: the high-quality switch is off; WebGPU cannot run on this device (the renderer cannot initialise, or a previously dead device cannot be rebuilt); or constructing the viewer threw. Each reason is written to the in-app log. There is no per-device health latch: degraded sessions are diagnostic only, and a recoverable GPU loss is answered by rebuilding the device rather than falling back to the standard viewer.
+The WebGPU viewer declines for three reasons, in order: the high-quality switch is off; WebGPU cannot run on this device (the renderer cannot initialise, or a previously dead device cannot be rebuilt); or constructing the viewer threw. Each reason is written to the in-app log. There is no per-device health latch: degraded sessions are diagnostic only, and a recoverable GPU loss is answered by rebuilding the device rather than falling back to the standard viewer.
 
 ### Why is my page blank or black?
 
-On WebGPU devices this is usually a GPU/driver problem, not a missing image. Update the app, try the **Use high quality renderer** switch off and on, and check the log for a `WebGPU viewer declined` line. On the legacy viewer, lower the hardware bitmap threshold or enable the legacy long-strip decoder.
+On WebGPU devices this is usually a GPU/driver problem, not a missing image. Update the app, try the **Use high quality renderer** switch off and on, and check the log for a `WebGPU viewer declined` line. A device that is lost is rebuilt in place and pages decoded onto the new device are shown again, so a page that went black after a device loss should recover without your leaving the chapter. On the legacy viewer, lower the hardware bitmap threshold or enable the legacy long-strip decoder.
 
 ### Why does a very tall page open at the bottom?
 

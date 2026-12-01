@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -236,7 +236,7 @@
 <p>TXT is normalised to line feeds, split into paragraphs on blank lines (single newlines become <code>&lt;br/&gt;</code>), escaped, and packed into sections of at most 12,000 characters, preferring paragraph boundaries and falling back to sentence or hard cuts inside an over-long paragraph.</p>
 <p>Both conversions run entirely on the device. Parsed sections are cached per chapter and files over 64 MiB are refused. <strong>Search in chapter</strong> uses a case-insensitive literal index with context snippets. FB2/TXT files keep the generated placeholder cover.</p>
 <blockquote class="callout callout-note"><p class="callout-title">Note</p>
-<p>FB2 and TXT support is on the current <code>master</code> build, not in the stable 1.25.3 release. The <strong>Import books</strong> strings still say &quot;EPUB&quot; even though the picker accepts all three formats.</p>
+<p>FB2 and TXT support arrived in 2.0.0. The <strong>Import books</strong> strings still say &quot;EPUB&quot; even though the picker accepts all three formats.</p>
 </blockquote>
 <h2 id="downloads"><a class="anchor" href="#downloads" aria-label="Link to this section">#</a>Downloads</h2>
 <p>Downloads live under the chosen storage location:</p>
@@ -326,7 +326,7 @@
 ]
 </code></pre>
 <p>The app also accepts a legacy format with a store object (<code>name</code>, <code>website</code>, <code>signingKey</code>, <code>contact</code>) and a separate extension list. The store base URL resolves <code>apk/&lt;file&gt;</code> and <code>icon/&lt;package&gt;.png</code>.</p>
-<p>The signing key is the trust anchor: the Private installer verifies the downloaded APK against it before storing. Remote store indexes and extension lists are capped at <strong>16 MiB</strong>; a larger response is refused with a clear error before it is buffered.</p>
+<p>The signing key is the trust anchor: the Private installer verifies the downloaded APK against it before storing. Remote store indexes and extension lists are capped at <strong>16 MiB</strong> of decompressed data — enforced while the body is read, with an oversized <code>Content-Length</code> refused up front — so a larger response is refused with a clear error instead of being buffered.</p>
 <h2 id="sync-payload"><a class="anchor" href="#sync-payload" aria-label="Link to this section">#</a>Sync payload</h2>
 <p>SyncYomi, WebDAV and Google Drive carry the same protobuf payload as a backup, with sync-specific settings:</p>
 <ul>

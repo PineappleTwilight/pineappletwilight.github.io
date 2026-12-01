@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -415,7 +415,7 @@ python3 .github/scripts/release_notes.py --cut v1.23.0  # CI only
 </code></pre>
 <p>Write for someone deciding whether to update: what changed for them, not which files moved.</p>
 <h2 id="versioning"><a class="anchor" href="#versioning" aria-label="Link to this section">#</a>Versioning</h2>
-<p><code>versionName</code> is semantic-ish (<code>1.25.3</code>); the preview build appends the commit count (<code>-&lt;count&gt;</code>). The beta channel compares against that count, so every master push is a distinct update.</p>
+<p><code>versionName</code> is semantic-ish (<code>2.0.0</code>); the preview build appends the commit count (<code>-&lt;count&gt;</code>). The beta channel compares against that count, so every master push is a distinct update.</p>
 <h2 id="a-local-release-build"><a class="anchor" href="#a-local-release-build" aria-label="Link to this section">#</a>A local release build</h2>
 <pre><code class="language-bash">export ANDROID_HOME=/path/to/sdk
 ./gradlew spotlessApply spotlessCheck

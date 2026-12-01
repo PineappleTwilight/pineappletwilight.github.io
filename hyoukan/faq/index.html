@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -169,9 +169,9 @@
 <p>Most extension errors mean the site changed and the extension has not caught up. Open the extension&#39;s details: the app names the repository and offers a GitHub issue search. Updating the extension often fixes it. Cloudflare challenges and rate limits are logged but are not treated as extension failures.</p>
 <h2 id="reading"><a class="anchor" href="#reading" aria-label="Link to this section">#</a>Reading</h2>
 <h3 id="why-did-the-reader-fall-back-to-the-standard-viewer"><a class="anchor" href="#why-did-the-reader-fall-back-to-the-standard-viewer" aria-label="Link to this section">#</a>Why did the reader fall back to the standard viewer?</h3>
-<p>On current <code>master</code>, the WebGPU viewer declines for three reasons, in order: the high-quality switch is off; WebGPU cannot run on this device (the renderer cannot initialise, or a previously dead device cannot be rebuilt); or constructing the viewer threw. Each reason is written to the in-app log. There is no per-device health latch: degraded sessions are diagnostic only, and a recoverable GPU loss is answered by rebuilding the device rather than falling back to the standard viewer.</p>
+<p>The WebGPU viewer declines for three reasons, in order: the high-quality switch is off; WebGPU cannot run on this device (the renderer cannot initialise, or a previously dead device cannot be rebuilt); or constructing the viewer threw. Each reason is written to the in-app log. There is no per-device health latch: degraded sessions are diagnostic only, and a recoverable GPU loss is answered by rebuilding the device rather than falling back to the standard viewer.</p>
 <h3 id="why-is-my-page-blank-or-black"><a class="anchor" href="#why-is-my-page-blank-or-black" aria-label="Link to this section">#</a>Why is my page blank or black?</h3>
-<p>On WebGPU devices this is usually a GPU/driver problem, not a missing image. Update the app, try the <strong>Use high quality renderer</strong> switch off and on, and check the log for a <code>WebGPU viewer declined</code> line. On the legacy viewer, lower the hardware bitmap threshold or enable the legacy long-strip decoder.</p>
+<p>On WebGPU devices this is usually a GPU/driver problem, not a missing image. Update the app, try the <strong>Use high quality renderer</strong> switch off and on, and check the log for a <code>WebGPU viewer declined</code> line. A device that is lost is rebuilt in place and pages decoded onto the new device are shown again, so a page that went black after a device loss should recover without your leaving the chapter. On the legacy viewer, lower the hardware bitmap threshold or enable the legacy long-strip decoder.</p>
 <h3 id="why-does-a-very-tall-page-open-at-the-bottom"><a class="anchor" href="#why-does-a-very-tall-page-open-at-the-bottom" aria-label="Link to this section">#</a>Why does a very tall page open at the bottom?</h3>
 <p>That was a long-standing page-splitting bug and is fixed in current builds. If you see it, update and report the source and chapter; the split path logs its decisions.</p>
 <h3 id="does-it-read-right-to-left-and-vertical-writing"><a class="anchor" href="#does-it-read-right-to-left-and-vertical-writing" aria-label="Link to this section">#</a>Does it read right-to-left and vertical writing?</h3>

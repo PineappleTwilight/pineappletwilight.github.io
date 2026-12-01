@@ -69,10 +69,11 @@ On devices that support WebGPU, Hyoukan uses the hardware renderer by default. I
 - **ArtCNN** — an on-GPU super-resolution pass for zoomed tiles. It is display quality only and uses more battery.
 - **Fast rendering** — skips the tile cache and draws pages directly: less sharp when zoomed, smoother on weak tablets.
 - **WebGPU tile cache** — **Settings → Advanced → Reader → WebGPU tile cache** is on by default; turn it off for a GPU that shows black or flickering pages. PowerVR devices always take the cache-free path.
+- **Device-loss recovery** — a lost GPU device is rebuilt in place and pages decoded onto the replacement are shown again, rather than the reader dropping to the standard viewer. PowerVR devices run in Compatibility mode, pace their uploads and skip the diagnostic page readback, and the session report records the mode, the loss and the GPU operations that preceded it.
 - **Preload ahead/behind** — separate counts, memory-gated.
 - **Cutout handling** — avoid or draw into the display cutout, with a separate choice for dual pages.
 
-The sharpening slider, filter presets, tile-cache switch and the −70% brightness floor are on the current `master` build, not in stable 1.25.3.
+The sharpening slider, filter presets, tile-cache switch and the −70% brightness floor all arrived in 2.0.0.
 
 ### Why it might not be used
 
@@ -82,7 +83,7 @@ The sharpening slider, filter presets, tile-cache switch and the −70% brightne
 2. The renderer **cannot initialise**, or a previously dead device cannot be rebuilt.
 3. Constructing the viewer **threw**.
 
-Every decline writes a line to the in-app log beginning `WebGPU viewer declined:` or `WebGPU viewer failed`. There is no per-device health latch on current `master`: degraded sessions are logged with diagnostics but never change which viewer opens, and a device left dead by a previous session is rebuilt before the next reader starts. The high-quality switch remains the preference gate; renderer unavailability or construction failure can still use the standard viewer.
+Every decline writes a line to the in-app log beginning `WebGPU viewer declined:` or `WebGPU viewer failed`. There is no per-device health latch: degraded sessions are logged with diagnostics but never change which viewer opens, and a device left dead by a previous session is rebuilt before the next reader starts. The high-quality switch remains the preference gate; renderer unavailability or construction failure can still use the standard viewer.
 
 A session counts as degraded when it ends with the renderer still dead, has a parked swapchain, loses the device three times with recoveries in between, or decodes at least two pages for five seconds without both a presented frame and a page on screen. A single device loss that recovers — which backgrounding causes on healthy phones — does not count. The strike record is diagnostic only.
 
@@ -92,7 +93,7 @@ The renderer sizes itself to the device and to **live** memory pressure:
 
 - A device tier (TINY → XLARGE) is derived from RAM, the vendor low-RAM flag and the ABI. 32-bit processes are capped at SMALL on purpose.
 - The page cache is bounded by **bytes as well as page count**; the byte budget includes the mip chain.
-- A page larger than the pixel ceiling is downsampled to what the panel can actually show, with zoom headroom, rather than uploaded whole.
+- A page larger than the pixel ceiling is downsampled to what the panel can actually show, with zoom headroom, rather than uploaded whole. The cap never shrinks a page below the width your screen shows it at, so long strips are not downscaled and then upscaled again — the byte budget is what actually protects memory.
 - Under pressure, pages are evicted before the page you are looking at; the drawn page is never evicted.
 - Images keep full colour whenever memory allows; RGB_565 is reserved for genuinely tight devices.
 - On low-memory signals the tile cache shrinks and later recovers, rather than ratcheting down permanently.
@@ -146,9 +147,9 @@ The chapter list is the entry's table of contents. From it you can:
 - choose a **definite scanlator priority**;
 - filter by bookmark colour.
 
-**Smart scanlator filtering** can show one chapter per number across groups, preferring the most complete source. It is on by default and configurable with chapter-count ranges, per-scanlator toggles, a coverage view and drag-to-reorder priority. Groups that split the work both keep their chapters.
+**Smart scanlator filtering** can show one chapter per number across groups, preferring the most complete source. It is on by default and configurable with chapter-count ranges, per-scanlator toggles, a coverage view and drag-to-reorder priority (the reorder handles follow the theme, so they are visible on dark backgrounds). Groups that split the work both keep their chapters.
 
-The **Scanlator priority** entry can stay on the entry page or move into the toolbar's ⋮ menu. Under **Settings → Browse**, **Scanlator priority in overflow** is off by default; **Show scanlator priority** controls whether the entry appears at all and is on by default. Hiding **Show scanlator priority** hides it everywhere. These switches are on current `master`.
+The **Scanlator priority** entry can stay on the entry page or move into the toolbar's ⋮ menu. Under **Settings → Browse**, **Scanlator priority in overflow** is off by default; **Show scanlator priority** controls whether the entry appears at all and is on by default. Hiding **Show scanlator priority** hides it everywhere. These switches arrived in 2.0.0.
 
 **Chapter deduplication** works alongside it: duplicate numbers are merged in the list, but the underlying chapters are preserved.
 

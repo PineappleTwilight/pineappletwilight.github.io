@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -134,11 +134,11 @@
 </thead>
 <tbody><tr>
 <td><strong>Version</strong></td>
-<td><code>1.25.3</code></td>
+<td><code>2.0.0</code></td>
 </tr>
 <tr>
 <td><strong>Released</strong></td>
-<td>4 November 2026</td>
+<td>30 November 2026</td>
 </tr>
 <tr>
 <td><strong>Minimum Android</strong></td>
@@ -155,7 +155,7 @@
 </tbody></table></div>
 <p>The version name is semantic-ish: <code>major.minor.patch</code>. The preview build appends <code>-&lt;commitCount&gt;</code>.</p>
 <blockquote class="callout callout-note"><p class="callout-title">Note</p>
-<p>This wiki describes the behaviour at the reviewed <code>master</code> commit. Features still staged in the app&#39;s <code>RELEASE_NOTES.md</code> for the next version may be documented before they ship; they are <strong>not</strong> part of the stable 1.25.3 release until a version bump and a stable tag. Where a feature is new on <code>master</code>, the page says so.</p>
+<p>This wiki describes the behaviour at the reviewed <code>master</code> commit, which is the <code>2.0.0</code> release. Work that lands on <code>master</code> afterwards may be documented before it ships; where a claim is not yet in a released version, the page says so and the table below stays the list of what has actually shipped.</p>
 </blockquote>
 <h2 id="channels"><a class="anchor" href="#channels" aria-label="Link to this section">#</a>Channels</h2>
 <div class="table-wrap"><table>
@@ -248,6 +248,20 @@
 <li>A different-signature install fails with &quot;app not installed&quot;; uninstall the old copy <strong>after</strong> taking a backup.</li>
 </ul>
 <h2 id="recent-releases"><a class="anchor" href="#recent-releases" aria-label="Link to this section">#</a>Recent releases</h2>
+<h3 id="200-30-november-2026"><a class="anchor" href="#200-30-november-2026" aria-label="Link to this section">#</a>2.0.0 — 30 November 2026</h3>
+<p>The largest release since the fork was renamed. Highlights:</p>
+<ul>
+<li><strong>Library import</strong> — rebuild a library from a MangaBaka export, one entry at a time, matching each entry to a source by hand. <strong>Library interoperability</strong> adds Kototoro, Usagi and Aniyomi import plus Kototoro/Usagi export; tracker accounts and app settings stay on the device.</li>
+<li><strong>The WebGPU renderer is the default</strong> for comics and novels wherever the device supports it, and it is no longer withheld from low-memory devices. The standard viewer remains the fallback, and the high-quality switch is the only thing that chooses between them.</li>
+<li><strong>Novel plugins</strong> — install a single-file <code>.js</code> text source from <strong>Advanced → Novel plugins</strong>. It runs in a sandboxed QuickJS context with no file, database or class access, and its chapters read in the book reader, illustrations included.</li>
+<li><strong>Source health and extension stores</strong> — a five-state verdict per source with a redacted, shareable report; more than one extension store; extensions that ship an APK update themselves.</li>
+<li><strong>Books</strong> — FB2 and TXT conversion, footnote popups, read-aloud, auto-scroll, highlights, word spacing and text outline, page-turn animations, a status line, and custom CSS that can now restyle the whole page rather than only its background.</li>
+<li><strong>Upscaling no longer needs AI Translation</strong> — native model upscaling runs on every build, with per-category defaults, prefetch ahead of the page you are reading, and your own ONNX models accepted after a runtime probe.</li>
+<li><strong>Feed enhancements, scanlator priority and Komga options</strong> — local feed categories, filters, suggestions and a retry summary; the scanlator-priority entry can move into the toolbar&#39;s ⋮ menu; the built-in Komga source gains the extension&#39;s chapter-title, separator and default-library settings.</li>
+<li><strong>One memory budget for the whole app</strong> — the reader&#39;s device tier now governs the image cache, decode limits and concurrency too, and the page cache is bounded by bytes as well as page count. The reader also stops pinning the display to its top refresh rate while you are only looking at a page.</li>
+<li><strong>WebGPU on PowerVR</strong> — the device-loss loop, black screens and pages that stalled until you re-entered the app are fixed at the pipeline level. Crash logs now carry a trace of the last GPU operations, so a black-screen report names the call that failed.</li>
+<li>Long strips are no longer downsampled below the width your screen shows them at, and a brightness setting can no longer clamp a page to black.</li>
+</ul>
 <h3 id="1253-4-november-2026"><a class="anchor" href="#1253-4-november-2026" aria-label="Link to this section">#</a>1.25.3 — 4 November 2026</h3>
 <ul>
 <li>WebGPU reader fixes: stale reading positions after chapter swaps, a thin line between pages, and a page that could stay latched as decoding.</li>
@@ -293,8 +307,9 @@
 <li><strong>1.25.0 merged duplicate entries</strong> under one source. Read state, history, categories and tracking move to the survivor.</li>
 <li><strong>MangaDex&#39;s in-app client was removed.</strong> Install the community extension; existing entries stay readable.</li>
 <li><strong>The blacklist storage format changed to JSON.</strong> Old entries keep working; the views read both encodings.</li>
+<li><strong>Run SyncYomi once after updating to 2.0.0.</strong> Entries restored from a backup were missing the favourite stamp the uploader requires, so chapter progress had not been leaving the device; one <strong>Sync now</strong> uploads the full library.</li>
 <li><strong>Beta installs need one manual install</strong> to move from the old debug-signed betas to the minified preview builds.</li>
-<li><strong>WebGPU diagnostic strikes are scoped to the build</strong> (on current <code>master</code>). A new version gets a fresh diagnostic record automatically. Strikes never demote the reader to the standard viewer; recoverable GPU loss is recovered in place.</li>
+<li><strong>WebGPU diagnostic strikes are scoped to the build.</strong> A new version gets a fresh diagnostic record automatically. Strikes never demote the reader to the standard viewer; recoverable GPU loss is recovered in place.</li>
 </ul>
 <h2 id="identifying-a-build"><a class="anchor" href="#identifying-a-build" aria-label="Link to this section">#</a>Identifying a build</h2>
 <ul>
@@ -326,6 +341,7 @@
 <li class="toc-l2"><a href="#application-ids">Application IDs</a></li>
 <li class="toc-l2"><a href="#update-behaviour">Update behaviour</a></li>
 <li class="toc-l2"><a href="#recent-releases">Recent releases</a></li>
+<li class="toc-l3"><a href="#200-30-november-2026">2.0.0 — 30 November 2026</a></li>
 <li class="toc-l3"><a href="#1253-4-november-2026">1.25.3 — 4 November 2026</a></li>
 <li class="toc-l3"><a href="#1252-2-november-2026">1.25.2 — 2 November 2026</a></li>
 <li class="toc-l3"><a href="#1251-1-november-2026">1.25.1 — 1 November 2026</a></li>

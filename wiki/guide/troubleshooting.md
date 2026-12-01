@@ -28,7 +28,7 @@ Changing the level can affect performance and requires a force restart. Return t
 
 ### View logs
 
-**Settings → Advanced → View logs** browses the app's crash reports, dumps and logcat ring on-device. You can copy or share individual files. **Clear logs** wipes crash files, the ring and the system buffer.
+**Settings → Advanced → View logs** browses the app's crash reports, dumps and logcat ring on-device. You can copy or share individual files. **Clear logs** deletes every `houri_*.log` file the viewer lists — crash reports, dump files and logcat captures — empties the in-memory ring and clears the Android log buffer, reporting "Cleared *N* crash/dump files and *M* ring lines". Crash files are included, so the next crash report has no *Previous crash report* pointer.
 
 ### Dump crash logs
 
@@ -107,7 +107,7 @@ Check **Settings → Advanced → Use high quality renderer**. If it is on, the 
 - `WebGPU viewer declined:` — WebGPU cannot run on this device, or a previously dead device cannot be rebuilt.
 - `WebGPU viewer failed` — constructing the viewer threw.
 
-On current `master`, there are no accumulated-strike resets. Degraded sessions are diagnostic only and never cause fallback; a recoverable GPU loss rebuilds the device. A device left dead by a previous session is rebuilt before the next reader starts.
+There are no accumulated-strike resets. Degraded sessions are diagnostic only and never cause fallback; a recoverable GPU loss rebuilds the device. A device left dead by a previous session is rebuilt before the next reader starts.
 
 ### The screen is black, but pages are decoding
 
@@ -116,12 +116,13 @@ This is a GPU/driver problem. Try:
 1. Update the app (the bundled Dawn runtime tracks upstream).
 2. Toggle the high-quality switch off and on.
 3. Try **Fast rendering**, or turn off **Settings → Advanced → Reader → WebGPU tile cache** (on by default). PowerVR devices take that cache-free path automatically.
-4. Disable **ArtCNN** and, on current `master` builds, **Sharpening**.
-5. Update: recent builds paint the page under the tiles every frame and require a real blit before the tile path can report "covered", so a wrong answer can no longer leave the screen blank.
+4. Disable **ArtCNN** and **Sharpening**.
+5. If it went black after a device loss, wait: pages whose upload died with the device are queued again on the rebuilt one, so the chapter should start showing pages without your leaving it. On PowerVR devices the renderer stays in Compatibility mode and paces its uploads, and the session report in the log dump records the mode, the loss and the last GPU operations.
+6. Update: recent builds paint the page under the tiles every frame and require a real blit before the tile path can report "covered", so a wrong answer can no longer leave the screen blank.
 
 ### Pages are blurry or downsampled
 
-The reader caps the uploaded page at what the panel can show, with zoom headroom, and scales further under memory pressure. That is deliberate: the alternative is a lost GPU device. Free memory or lower the preload counts.
+The reader caps the uploaded page at what the panel can show, with zoom headroom, and scales further under memory pressure. That is deliberate: the alternative is a lost GPU device. The cap never shrinks a page below the width your screen shows it at, so a long strip is not reduced and then scaled up again — if a page still looks soft, free memory or lower the preload counts.
 
 ### A page is stuck
 

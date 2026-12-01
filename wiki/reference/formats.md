@@ -94,7 +94,7 @@ Both conversions run entirely on the device. Parsed sections are cached per chap
 
 > [!NOTE]
 >
-> FB2 and TXT support is on the current `master` build, not in the stable 1.25.3 release. The **Import books** strings still say "EPUB" even though the picker accepts all three formats.
+> FB2 and TXT support arrived in 2.0.0. The **Import books** strings still say "EPUB" even though the picker accepts all three formats.
 
 ## Downloads
 
@@ -174,7 +174,7 @@ A repository publishes a JSON index. The modern format is an array:
 
 The app also accepts a legacy format with a store object (`name`, `website`, `signingKey`, `contact`) and a separate extension list. The store base URL resolves `apk/<file>` and `icon/<package>.png`.
 
-The signing key is the trust anchor: the Private installer verifies the downloaded APK against it before storing. Remote store indexes and extension lists are capped at **16 MiB**; a larger response is refused with a clear error before it is buffered.
+The signing key is the trust anchor: the Private installer verifies the downloaded APK against it before storing. Remote store indexes and extension lists are capped at **16 MiB** of decompressed data — enforced while the body is read, with an oversized `Content-Length` refused up front — so a larger response is refused with a clear error instead of being buffered.
 
 ## Sync payload
 

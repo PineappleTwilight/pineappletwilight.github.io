@@ -32,7 +32,7 @@ If Android blocks the install with "app not installed", the usual causes are a c
 
 | Channel | Source | Notes |
 |---|---|---|
-| **Stable** | GitHub Releases on `PineappleTwilight/hyoukan` | Tagged versions such as `v1.25.3` |
+| **Stable** | GitHub Releases on `PineappleTwilight/hyoukan` | Tagged versions such as `v2.0.0` |
 | **Beta** | The beta repository named by the app's updater (`PineappleTwilight/houri-beta` at the time of writing) | Published from every `master` push as `r<commitCount>`; minified preview builds |
 
 Beta builds have a different application ID, signing key and update channel. Moving from stable to beta (or back) is a one-time manual install; the two can coexist, but they do not share a library database.

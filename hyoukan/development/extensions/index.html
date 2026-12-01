@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -201,6 +201,7 @@
 <li><strong>Adding a field to a model is safe; adding a parameter without a default is not.</strong> Models are <code>@Serializable</code> data classes with defaults.</li>
 <li><strong>Keep <code>consumer-proguard.pro</code> covering every class here.</strong> Extension APKs are compiled separately.</li>
 <li><strong>Do not change method signatures or return types.</strong> A source compiled against an older API must keep loading.</li>
+<li><strong>Keep extension-facing models out of the shrinker&#39;s reach.</strong> The app is minified too: a round of R8 removed the page-preview models and the constructors extensions build previews with, so <code>PagePreviewSource</code> implementations failed at runtime in release builds while debug builds worked. Keep rules cover them; test against a release build, not only debug.</li>
 </ol>
 <p>The app&#39;s own <code>Source</code> interface is versioned by the <code>tachiyomix.extensionLib</code> metadata float; a source declares the API level it was built against, and the app refuses incompatible ones with an explanation.</p>
 <h2 id="writing-an-image-source"><a class="anchor" href="#writing-an-image-source" aria-label="Link to this section">#</a>Writing an image source</h2>
@@ -387,6 +388,7 @@
 ]
 </code></pre>
 <p>The app resolves <code>apk</code> against the store&#39;s base URL, verifies the download against the store&#39;s signing key, and installs. A store can also provide a legacy repository format with separate extension-list and APK URLs.</p>
+<p>Every branch of an index is size-capped: <strong>16 MiB</strong> of decompressed data, enforced while the body is read rather than after it is buffered, with a declared <code>Content-Length</code> over the cap refused up front. The cap covers JSON and protobuf indexes alike, so an oversized or hostile index fails with &quot;Extension index too large&quot; instead of being read to the end of the stream.</p>
 <h2 id="delegated-sources"><a class="anchor" href="#delegated-sources" aria-label="Link to this section">#</a>Delegated sources</h2>
 <p>An installed extension can be <strong>delegated</strong> to an in-app implementation under the same source id. The main case is Komga: the app&#39;s built-in source takes over an installed Komga extension&#39;s id so library entries, settings, URLs and tracker links carry over. Delegation is enabled under Developer tools and read at source-map build time, so it requires a restart.</p>
 <p>The built-in Komga source mirrors Keiyoushi Komga preference keys — <code>Chapter name template</code>, <code>Scanlator seperator</code> (sic), <code>Default libraries</code>, plus the <code>library_list</code> cache filled by <strong>Reload libraries</strong> — so values set in the extension apply unchanged under delegation.</p>
@@ -401,7 +403,7 @@
 </ul>
 <p>See <a href="/hyoukan/reference/formats/#local-source">Files &amp; formats</a> for the folder layout.</p>
 <h2 id="novel-plugins-quickjs"><a class="anchor" href="#novel-plugins-quickjs" aria-label="Link to this section">#</a>Novel plugins (QuickJS)</h2>
-<p>Novel plugins do not use the APK ABI. A plugin is one <code>.js</code> file, validated from a header without executing it, stored in <code>files/novel_plugins/&lt;id&gt;.js</code> and run in a <strong>fresh QuickJS context per call</strong>. The only injected object exposes <code>fetch</code>, <code>postJson</code>, <code>postForm</code>, <code>log</code> and <code>now</code>; there is no filesystem, classloader, <code>require</code>, DOM or direct network. Calls are synchronous; scripts are capped at 2 MiB, responses at 8 MiB and URLs at 8,192 characters. Source ids derive stably from <code>@id</code>, so reimporting keeps library rows. Plugins are not LNReader-compatible. See <a href="/hyoukan/guide/novel-plugins/">Novel plugins</a> and <code>docs/novel-plugins.md</code> in the app repository.</p>
+<p>Novel plugins do not use the APK ABI. A plugin is one <code>.js</code> file, validated from a header without executing it, stored in <code>files/novel_plugins/&lt;id&gt;.js</code> and run in a <strong>fresh QuickJS context per call</strong>. The only injected object exposes <code>fetch</code>, <code>postJson</code>, <code>postForm</code>, <code>log</code> and <code>now</code>; there is no filesystem, classloader, <code>require</code>, DOM or direct network. Calls are synchronous; scripts are capped at 2 MiB, responses at 8 MiB and URLs at 8,192 characters. Source ids derive stably from <code>@id</code>, so reimporting keeps library rows. The host object&#39;s methods are kept from the shrinker (<code>@Keep</code> plus an explicit R8 rule) and injected as own, enumerable members, so <code>host.fetch(...)</code> works in minified builds as well as debug ones. Plugins are not LNReader-compatible. See <a href="/hyoukan/guide/novel-plugins/">Novel plugins</a> and <code>docs/novel-plugins.md</code> in the app repository.</p>
 <h2 id="testing-an-extension"><a class="anchor" href="#testing-an-extension" aria-label="Link to this section">#</a>Testing an extension</h2>
 <ol>
 <li>Build the APK with the same <code>applicationId</code> and signing key you will publish.</li>

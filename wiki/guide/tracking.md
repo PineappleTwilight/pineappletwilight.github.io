@@ -17,7 +17,7 @@ Tracking connects a library entry to a record on an external service. Hyoukan ke
 | **Bangumi** | OAuth | Chinese anime/manga database |
 | **Anime-Planet** | WebView cookie | Search and progress |
 | **ComicK** | Credentials | Official API, rebuilt from scratch |
-| **MangaBaka** | Credentials | Full progress sync, including total chapter count |
+| **MangaBaka** | Credentials | Full progress sync, including total chapter count; its search includes novels as well as manga |
 | **Hikka** | Credentials | Ukrainian anime/manga tracker |
 | **Kavita** | Enhanced | Auto-discovered, no credential dialog |
 | **Komga** | Enhanced | Auto-discovered, also used for book progress |

@@ -3,7 +3,7 @@ title: Novel plugins
 description: Sandboxed JavaScript novel sources — installation, the QuickJS sandbox, limits and the author contract.
 ---
 
-A **novel plugin** is a single JavaScript file that adds a text source. Plugin sources appear in Browse like ordinary sources, and their chapters open in the book reader. Plugin support is on the current `master` build, not in the stable 1.25.3 release.
+A **novel plugin** is a single JavaScript file that adds a text source. Plugin sources appear in Browse like ordinary sources, and their chapters open in the book reader. Plugin support arrived in 2.0.0.
 
 > [!WARNING]
 >
@@ -18,6 +18,8 @@ A **novel plugin** is a single JavaScript file that adds a text source. Plugin s
 - Plugins are stored in app-private `files/novel_plugins/<id>.js`. That directory is the source of truth: a file copied there appears without any bookkeeping, and a file removed from disk disappears on the next scan, without a restart.
 - **Delete plugin** removes the file. Library entries remain but stop updating until the plugin is reinstalled; the same `@id` yields the same source id, so reimporting keeps those rows.
 
+A **?** button in the Novel plugins app bar opens this guide in your browser; long-press it for its tooltip.
+
 ## The sandbox
 
 Every plugin method call runs in a **fresh QuickJS context** that is closed when the call finishes. The script has no filesystem, database or class access and no direct network API. The only injected object is `host`, with `fetch(url)`, `postJson(url, body)`, `postForm(url, body)`, `log(message)` and `now()`; `console.log` is routed to the same host log. There is no `fetch` global, no `require` and no DOM.
@@ -27,6 +29,8 @@ Calls are synchronous. Response bodies are capped at **8 MiB**, scripts at **2 M
 ## Using a plugin source
 
 A plugin implements the same source and text-source contracts as a Kotlin source, so browse, search, library updates, tracking, downloads and the book reader work without special handling. Browse results end when a page returns an empty list. If a plugin is deleted, a stub remains so its library rows still explain themselves.
+
+Chapters can mix prose and illustrations: images in ordinary HTML resolve relative to the chapter's URL, and a document that is nothing but an HTTP(S) image URL renders as that image instead of printing the URL. Whether illustrations are shown follows the book reader's **Show images** switch, which applies without reopening the chapter.
 
 ## For plugin authors
 

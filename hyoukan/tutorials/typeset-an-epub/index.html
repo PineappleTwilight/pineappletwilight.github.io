@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -306,7 +306,7 @@
 <p>Some books hardcode pixel font sizes, fixed page widths or paper-tuned spacing. Two tools, in order of preference:</p>
 <ol>
 <li><strong>Ignore publisher styles</strong> — drops the book&#39;s stylesheets and keeps the reader&#39;s. Inline <code>style</code> attributes survive on purpose; the switch is about stylesheets, not rewriting the markup.</li>
-<li><strong>Custom CSS</strong> — injected as the document&#39;s last stylesheet, so normal cascade ties fall your way.</li>
+<li><strong>Custom CSS</strong> — injected as the document&#39;s last stylesheet. While a non-blank sheet is active the reader&#39;s own content rules yield to it, so your colour, line-height, tracking, alignment, family and paragraph-margin declarations win; the page frame (base size, background, reader margins, image clamp) stays the reader&#39;s.</li>
 </ol>
 <p>For a book that resists both, add <code>!important</code> to the specific declarations.</p>
 <h3 id="a-small-custom-stylesheet"><a class="anchor" href="#a-small-custom-stylesheet" aria-label="Link to this section">#</a>A small custom stylesheet</h3>

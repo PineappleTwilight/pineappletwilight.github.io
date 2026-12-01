@@ -112,7 +112,7 @@
 </div>
     </nav>
     <div class="sidebar-foot">
-      <span class="version-pill">v1.25.3</span>
+      <span class="version-pill">v2.0.0</span>
       <span>Updated November 2026</span>
     </div>
   </aside>
@@ -248,7 +248,7 @@
 <h3 id="per-category-reader-settings"><a class="anchor" href="#per-category-reader-settings" aria-label="Link to this section">#</a>Per-category reader settings</h3>
 <p>A category can pin a reading mode and orientation for everything on that shelf — useful for a webtoon-only or manga-only collection. The resolution order is <strong>entry override → first matching category → global default</strong>.</p>
 <h3 id="per-category-update-schedules"><a class="anchor" href="#per-category-update-schedules" aria-label="Link to this section">#</a>Per-category update schedules</h3>
-<p>Each category can set its own library-update interval, from daily to monthly. The shortest interval among the categories an entry belongs to wins. A category with no schedule follows the global one; a <strong>subcategory</strong> with no schedule of its own inherits its parent&#39;s interval, while one with a schedule keeps it. Deleting or moving a category falls back to the parent or global interval instead of silently stopping updates. Inheritance is on the current <code>master</code> build, not in stable 1.25.3.</p>
+<p>Each category can set its own library-update interval, from daily to monthly. The shortest interval among the categories an entry belongs to wins. A category with no schedule follows the global one; a <strong>subcategory</strong> with no schedule of its own inherits its parent&#39;s interval, while one with a schedule keeps it. Deleting or moving a category falls back to the parent or global interval instead of silently stopping updates. Inheritance arrived in 2.0.0.</p>
 <h2 id="smart-categories"><a class="anchor" href="#smart-categories" aria-label="Link to this section">#</a>Smart categories</h2>
 <p>A smart category is bound to a tracker status. When an entry&#39;s status changes on a tracker — or when you finish the first chapter of something in <em>Wish to read</em> — it moves to the matching category automatically.</p>
 <ul>
@@ -341,7 +341,7 @@
 </ul>
 <h2 id="the-feed"><a class="anchor" href="#the-feed" aria-label="Link to this section">#</a>The Feed</h2>
 <p>The <strong>Feed</strong> tab (Browse → Feed) shows the latest entries and saved searches from several sources in one stream. It can be hidden, moved to the front of Browse, and filtered to hide entries already in the library. Feed sources are saved searches, so a feed is built from searches you already trust.</p>
-<p><strong>Feed enhancements</strong> (<strong>Settings → Browse</strong>, off by default, on <code>master</code>) adds local feed categories — long-press a feed row and use <strong>Set category</strong> — plus category chips, <strong>Not in library</strong>, <strong>Unread</strong>, genre filters, duplicate collapsing across feeds, a failed-feed summary with <strong>Retry all</strong>, and a <strong>Suggested for you</strong> strip built locally from your library and reading history. Nothing is fetched again for these features, and nothing is written back; with the switch off the Feed is unchanged.</p>
+<p><strong>Feed enhancements</strong> (<strong>Settings → Browse</strong>, off by default, since 2.0.0) adds local feed categories — long-press a feed row and use <strong>Set category</strong> — plus category chips, <strong>Not in library</strong>, <strong>Unread</strong>, genre filters, duplicate collapsing across feeds, a failed-feed summary with <strong>Retry all</strong>, and a <strong>Suggested for you</strong> strip built locally from your library and reading history. Nothing is fetched again for these features, and nothing is written back; with the switch off the Feed is unchanged.</p>
 <h2 id="history-and-statistics"><a class="anchor" href="#history-and-statistics" aria-label="Link to this section">#</a>History and statistics</h2>
 <ul>
 <li><strong>History</strong> tracks every chapter opened, with the entry, chapter, timestamp and progress. Entries can be removed from history without removing them from the library.</li>
@@ -364,7 +364,7 @@
     Story.fb2
     Notes.txt
 </code></pre>
-<p>A folder containing only book files (EPUB, FB2 or TXT) is treated as a <strong>book</strong> series; a mixed folder is treated as a comic. FB2/TXT support is on the current <code>master</code> build, not in stable 1.25.3. You can override the entry type per entry (&quot;Render as book&quot; / &quot;Render as comic&quot;) and the choice survives library updates. See <a href="/hyoukan/reference/formats/">Files &amp; formats</a> for the metadata fields.</p>
+<p>A folder containing only book files (EPUB, FB2 or TXT) is treated as a <strong>book</strong> series; a mixed folder is treated as a comic. FB2/TXT support arrived in 2.0.0. You can override the entry type per entry (&quot;Render as book&quot; / &quot;Render as comic&quot;) and the choice survives library updates. See <a href="/hyoukan/reference/formats/">Files &amp; formats</a> for the metadata fields.</p>
 <h2 id="what-to-do-next"><a class="anchor" href="#what-to-do-next" aria-label="Link to this section">#</a>What to do next</h2>
 <ul>
 <li><a href="/hyoukan/tutorials/library-autopilot/">Put your library on autopilot</a> — scheduled updates, auto-download, cleanup and tracker sync.</li>
