@@ -5,6 +5,8 @@ description: Turn another service's library export into Hyoukan entries, matched
 
 **Library imports** takes an export from another service and lets you rebuild a library from it, one entry at a time. It arrived in 2.0.0.
 
+For an end-to-end walkthrough, follow [Import a library from another service](/hyoukan/tutorials/import-a-library/).
+
 > [!NOTE]
 >
 > This is not a backup restore. A `.tachibk` restores Hyoukan's own snapshot verbatim; an import reads another service's export and asks you which source each entry should come from. See [Backup & sync](/hyoukan/guide/backup-sync/).

@@ -1,6 +1,6 @@
 ---
 title: All tutorials
-description: Step-by-step walkthroughs for Hyoukan's advanced features — translation, upscaling, typography, automation and display tuning.
+description: Step-by-step walkthroughs for Hyoukan's advanced features — translation, upscaling, typography, library migration, automation and display tuning.
 ---
 
 The rest of this wiki explains how each feature works. A tutorial is different: it takes one job, assumes almost nothing, and walks it end to end with a way to check the result.
@@ -13,6 +13,7 @@ Pick the outcome you want.
 | [Translate fully offline](/hyoukan/tutorials/translate-offline/) | 30–45 min plus downloads | A 3 GB+ device and several GB of free storage | Translation that never sends a page anywhere |
 | [Upscale a series](/hyoukan/tutorials/upscale-a-series/) | 20 min | A low-resolution series and a Vulkan- or NNAPI-capable device | Sharper pages, with the right model and factor for your hardware |
 | [Typeset an EPUB](/hyoukan/tutorials/typeset-an-epub/) | 15 min | An EPUB in the library | A book that looks like a printed page instead of a web page |
+| [Import a library from another service](/hyoukan/tutorials/import-a-library/) | 15 min plus matching | A supported export and at least one configured source | Source-backed library entries, with progress, notes and tracking where available |
 | [Library on autopilot](/hyoukan/tutorials/library-autopilot/) | 20 min | A library with entries in categories | Updates, downloads, cleanup and tracker sync that run without you |
 | [Calibrate the reader](/hyoukan/tutorials/calibrate-the-reader/) | 15 min | A WebGPU-capable device | Correct brightness, HDR handling and a LUT that suits your panel |
 

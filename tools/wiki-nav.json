@@ -19,6 +19,7 @@
         { "file": "tutorials/translate-offline", "title": "Translate fully offline" },
         { "file": "tutorials/upscale-a-series", "title": "Upscale a series" },
         { "file": "tutorials/typeset-an-epub", "title": "Typeset an EPUB" },
+        { "file": "tutorials/import-a-library", "title": "Import a library" },
         { "file": "tutorials/library-autopilot", "title": "Library on autopilot" },
         { "file": "tutorials/calibrate-the-reader", "title": "Calibrate the reader" }
       ]

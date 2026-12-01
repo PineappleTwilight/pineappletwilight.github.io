@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import a library from another service · Hyoukan Wiki</title>
+<meta name="description" content="Move MangaBaka, Kototoro, Usagi or Aniyomi exports into Hyoukan, match each title to a source, and carry over progress, notes and tracking where available.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7490'/%3E%3Cpath d='M32 12l5 14h15l-12 9 4 15-12-9-12 9 4-15-12-9h15z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/hyoukan/assets/wiki.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('hyoukan-theme');
+    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) { document.documentElement.dataset.theme = 'light'; }
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="/hyoukan/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M16 3l3.2 8.1L28 14l-8.8 2.9L16 25l-3.2-8.1L4 14l8.8-2.9z" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-name">Hyoukan</span><span class="brand-sub">Wiki</span>
+  </a>
+  <div class="topbar-spacer"></div>
+  <button class="search-trigger" id="search-trigger" aria-label="Search the wiki">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <span class="search-label">Search</span>
+    <kbd>Ctrl K</kbd>
+  </button>
+  <a class="icon-btn" href="https://github.com/PineappleTwilight/hyoukan" target="_blank" rel="noopener" aria-label="Hyoukan on GitHub">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.3 9.3 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5 4-1.3 6.8-5.1 6.8-9.6C22 6.6 17.5 2 12 2z"/></svg>
+  </a>
+  <button class="icon-btn" id="theme-toggle" aria-label="Switch colour theme">
+    <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
+  </button>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Wiki navigation">
+      <div class="nav-section">
+  <p class="nav-heading">Overview</p>
+  <ul><li><a href="/hyoukan/">Home</a></li>
+<li><a href="/hyoukan/getting-started/">Getting started</a></li>
+<li><a href="/hyoukan/features/">Feature tour</a></li>
+<li><a href="/hyoukan/faq/">FAQ</a></li></ul>
+</div>
+<div class="nav-section">
+  <p class="nav-heading">Tutorials</p>
+  <ul><li><a href="/hyoukan/tutorials/">All tutorials</a></li>
+<li><a href="/hyoukan/tutorials/translate-a-chapter/">Translate a chapter</a></li>
+<li><a href="/hyoukan/tutorials/translate-offline/">Translate fully offline</a></li>
+<li><a href="/hyoukan/tutorials/upscale-a-series/">Upscale a series</a></li>
+<li><a href="/hyoukan/tutorials/typeset-an-epub/">Typeset an EPUB</a></li>
+<li><a href="/hyoukan/tutorials/import-a-library/" aria-current="page">Import a library</a></li>
+<li><a href="/hyoukan/tutorials/library-autopilot/">Library on autopilot</a></li>
+<li><a href="/hyoukan/tutorials/calibrate-the-reader/">Calibrate the reader</a></li></ul>
+</div>
+<div class="nav-section">
+  <p class="nav-heading">User guide</p>
+  <ul><li><a href="/hyoukan/guide/library/">Library &amp; categories</a></li>
+<li><a href="/hyoukan/guide/sources/">Sources &amp; extensions</a></li>
+<li><a href="/hyoukan/guide/novel-plugins/">Novel plugins</a></li>
+<li><a href="/hyoukan/guide/comics/">Reading comics</a></li>
+<li><a href="/hyoukan/guide/books/">Reading books</a></li>
+<li><a href="/hyoukan/guide/downloads/">Downloads &amp; storage</a></li>
+<li><a href="/hyoukan/guide/tracking/">Tracking</a></li>
+<li><a href="/hyoukan/guide/backup-sync/">Backup &amp; sync</a></li>
+<li><a href="/hyoukan/guide/library-imports/">Library imports</a></li>
+<li><a href="/hyoukan/guide/translation/">AI translation</a></li>
+<li><a href="/hyoukan/guide/upscaling/">AI upscaling</a></li>
+<li><a href="/hyoukan/guide/achievements/">Achievements</a></li>
+<li><a href="/hyoukan/guide/appearance/">Appearance &amp; identity</a></li>
+<li><a href="/hyoukan/guide/connections/">Connections</a></li>
+<li><a href="/hyoukan/guide/privacy/">Privacy &amp; security</a></li>
+<li><a href="/hyoukan/guide/troubleshooting/">Troubleshooting</a></li></ul>
+</div>
+<div class="nav-section">
+  <p class="nav-heading">Development</p>
+  <ul><li><a href="/hyoukan/development/architecture/">Architecture</a></li>
+<li><a href="/hyoukan/development/reader/">Reader &amp; WebGPU</a></li>
+<li><a href="/hyoukan/development/books-engine/">Book engine</a></li>
+<li><a href="/hyoukan/development/data/">Data &amp; database</a></li>
+<li><a href="/hyoukan/development/extensions/">Extensions &amp; source API</a></li>
+<li><a href="/hyoukan/development/translation-upscaling/">Translation &amp; upscaling</a></li>
+<li><a href="/hyoukan/development/settings/">Settings framework</a></li>
+<li><a href="/hyoukan/development/build/">Build &amp; release</a></li>
+<li><a href="/hyoukan/development/testing/">Testing &amp; conventions</a></li></ul>
+</div>
+<div class="nav-section">
+  <p class="nav-heading">Reference</p>
+  <ul><li><a href="/hyoukan/reference/settings/">Settings index</a></li>
+<li><a href="/hyoukan/reference/formats/">Files &amp; formats</a></li>
+<li><a href="/hyoukan/reference/glossary/">Glossary</a></li>
+<li><a href="/hyoukan/reference/versions/">Versions &amp; channels</a></li>
+<li><a href="/hyoukan/reference/history/">Project history</a></li></ul>
+</div>
+<div class="nav-section">
+  <p class="nav-heading">Contributing</p>
+  <ul><li><a href="/hyoukan/contributing/">Contributing</a></li></ul>
+</div>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="version-pill">v2.0.0</span>
+      <span>Updated November 2026</span>
+    </div>
+  </aside>
+
+  <main class="main" id="content">
+    <div class="page">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/hyoukan/">Wiki</a><span aria-hidden="true">/</span><span>Tutorials</span><span aria-hidden="true">/</span><span aria-current="page">Import a library from another service</span>
+</nav>
+      <article class="prose">
+        <h1>Import a library from another service</h1><p class="page-lede">Move MangaBaka, Kototoro, Usagi or Aniyomi exports into Hyoukan, match each title to a source, and carry over progress, notes and tracking where available.</p>
+        <p>This tutorial takes a library export from another service and turns it into real, readable Hyoukan entries. You will prepare the export, match each title to a source, and check that its chapters, progress and tracking arrived as expected.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Time</strong></td>
+<td>15 minutes, plus one source match per entry</td>
+</tr>
+<tr>
+<td><strong>Needs</strong></td>
+<td>Hyoukan 2.0.0 or newer, a supported export, internet access and at least one configured source</td>
+</tr>
+<tr>
+<td><strong>Ends with</strong></td>
+<td>Source-backed library entries and a resumable record of what has been imported or skipped</td>
+</tr>
+</tbody></table></div>
+<h2 id="what-youll-build"><a class="anchor" href="#what-youll-build" aria-label="Link to this section">#</a>What you&#39;ll build</h2>
+<p>An import starts as a list of <strong>shells</strong>: titles and metadata from the export, with no chapters to read. Each shell becomes a library entry only after you choose its source. That manual match is what connects an old library record to a working catalogue in Hyoukan.</p>
+<p>This is not a backup restore. Use this tutorial for another service&#39;s export; use <a href="/hyoukan/guide/backup-sync/">Backup &amp; sync</a> to restore Hyoukan&#39;s own <code>.tachibk</code> snapshot.</p>
+<h2 id="before-you-start"><a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a>Before you start</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Where</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A safety backup exists</td>
+<td><strong>More → Settings → Data and storage → Create backup</strong></td>
+<td>A recent Hyoukan <code>.tachibk</code> file</td>
+</tr>
+<tr>
+<td>Sources work</td>
+<td><strong>Browse → Sources</strong> or <strong>Browse → Extensions</strong></td>
+<td>At least one source that can find the titles you want to import</td>
+</tr>
+<tr>
+<td>Tracker is connected (optional)</td>
+<td><strong>Settings → Tracking</strong></td>
+<td>The service used by the export shows &quot;Logged in&quot;</td>
+</tr>
+<tr>
+<td>Export is on the device</td>
+<td>Your Files app</td>
+<td>The original <code>.json</code>, <code>.bk.zip</code> or <code>.tachibk</code> file, not a renamed or extracted copy</td>
+</tr>
+</tbody></table></div>
+<p>Install and test sources before importing. Hyoukan searches the sources you already have; it does not infer or install the source named by another app. See <a href="/hyoukan/guide/sources/">Sources &amp; extensions</a> if the catalogue you need is missing.</p>
+<blockquote class="callout callout-warning"><p class="callout-title">Warning</p>
+<p>Importing changes your library one entry at a time. Make the safety backup first, especially if you plan to import into a library that already contains the same titles.</p>
+</blockquote>
+<h2 id="step-1-export-your-old-library"><a class="anchor" href="#step-1-export-your-old-library" aria-label="Link to this section">#</a>Step 1 — Export your old library</h2>
+<p>Choose the service that made your library. Keep the completed export file available in the same device or shared storage location for the next step.</p>
+<h3 id="mangabaka"><a class="anchor" href="#mangabaka" aria-label="Link to this section">#</a>MangaBaka</h3>
+<ol>
+<li>Sign in to MangaBaka and open <strong>Library → <a href="https://mangabaka.org/my/library/import" target="_blank" rel="noopener">Import / Export</a></strong>.</li>
+<li>Under <strong>Export to</strong>, choose <strong>MangaBaka</strong> — described as &quot;Everything, with the source ids for each series&quot; — and download the JSON backup.</li>
+</ol>
+<p>The current download has <code>schema_version: 2</code>; Hyoukan also accepts the older API shape. Keep the original file name, which normally contains <code>mangabaka</code> or <code>manga_baka</code>, so the format is easy to recognise.</p>
+<p>The current site export does not include cover images. When you open its import session, Hyoukan can fetch missing covers from MangaBaka&#39;s public series endpoint.</p>
+<h3 id="kototoro"><a class="anchor" href="#kototoro" aria-label="Link to this section">#</a>Kototoro</h3>
+<ol>
+<li>Open <strong>Settings → Backup and restore → Backup</strong>.</li>
+<li>Choose where to save the generated <code>kototoro_&lt;date&gt;.bk.zip</code> file and wait for the backup to finish.</li>
+</ol>
+<p>Hyoukan reads the Kotatsu-compatible library data, including source, URL, cover, author, genres, categories and last-read chapter. Those fields describe the import shells; the matching flow does not assign the old categories to new entries. Tracker accounts and app settings do not transfer.</p>
+<h3 id="usagi"><a class="anchor" href="#usagi" aria-label="Link to this section">#</a>Usagi</h3>
+<ol>
+<li>Open <strong>Settings → Backup and restore → Create data backup</strong>.</li>
+<li>Choose where to save the generated <code>usagi_&lt;date&gt;.bk.zip</code> file and wait for the backup to finish.</li>
+</ol>
+<p>Usagi and Kototoro use compatible ZIP-of-JSON library backups, with the same carry-over limits in Hyoukan. You still need to enable Hyoukan&#39;s interoperability setting before picking the file.</p>
+<h3 id="aniyomi"><a class="anchor" href="#aniyomi" aria-label="Link to this section">#</a>Aniyomi</h3>
+<ol>
+<li>Open <strong>More → Data and storage → Create backup</strong>.</li>
+<li>Choose where to save the <code>.tachibk</code> file. This is the same route shown in Aniyomi&#39;s official <a href="https://aniyomi.org/docs/guides/backups" target="_blank" rel="noopener">backup guide</a>.</li>
+</ol>
+<p>Hyoukan accepts Aniyomi&#39;s gzip-compressed protobuf backup, including both manga and anime entries. Do not decompress the file or confuse it with a Hyoukan backup: it belongs in <strong>Library imports</strong>, not <strong>Restore backup</strong>.</p>
+<blockquote class="callout callout-warning"><p class="callout-title">Warning</p>
+<p>Export files can contain private notes, reading history and, depending on the service, tracker or source settings. Treat them as sensitive even though Hyoukan does not import those accounts or upload the file.</p>
+</blockquote>
+<h2 id="step-2-enable-the-formats-you-need"><a class="anchor" href="#step-2-enable-the-formats-you-need" aria-label="Link to this section">#</a>Step 2 — Enable the formats you need</h2>
+<p>MangaBaka JSON imports are always available. For Kototoro, Usagi or Aniyomi:</p>
+<ol>
+<li>Open <strong>More → Settings → Data and storage → Library interoperability</strong>.</li>
+<li>Turn on <strong>Library interoperability</strong>. It is off by default.</li>
+<li>Return to <strong>Data and storage</strong> before opening <strong>Library imports</strong>.</li>
+</ol>
+<p>The switch also reveals <strong>Export to Kototoro</strong> and <strong>Export to Usagi</strong>. Those buttons create backups for the other apps; they are not part of this import tutorial.</p>
+<h2 id="step-3-start-an-import-session"><a class="anchor" href="#step-3-start-an-import-session" aria-label="Link to this section">#</a>Step 3 — Start an import session</h2>
+<ol>
+<li>Open <strong>More → Settings → Data and storage → Library imports → Import a library export</strong>.</li>
+<li>On the <strong>Library imports</strong> screen, tap <strong>Import file</strong>. Once any browser download has finished, pick the export file itself rather than an extracted folder.</li>
+<li>Wait while Hyoukan reads the file.</li>
+<li>The new session opens with the export&#39;s file name and a list of pending entries.</li>
+</ol>
+<p>Picking the same export again continues its existing session instead of creating a duplicate. Imported and skipped rows retain their state, and sessions survive an app restart.</p>
+<blockquote class="callout callout-note"><p class="callout-title">Note</p>
+<p>Hyoukan accepts import files up to 256 MiB. A Kototoro or Usagi archive can have an opaque file name; the app also checks its contents when choosing an adapter.</p>
+</blockquote>
+<h2 id="step-4-match-the-first-entry-to-a-source"><a class="anchor" href="#step-4-match-the-first-entry-to-a-source" aria-label="Link to this section">#</a>Step 4 — Match the first entry to a source</h2>
+<ol>
+<li>Under <strong>Waiting for a source</strong>, tap a pending row. Hyoukan searches your sources using the exported title.</li>
+<li>Compare the results carefully. The same title can have different editions, languages or scanlation releases. Refine the query or source filter if the first search is too broad.</li>
+<li>Optionally long-press a result to inspect its entry before choosing it.</li>
+<li>Tap the correct result. The import dialog shows the source name and every applicable carry-over option, pre-checked:</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What Hyoukan does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Read progress up to chapter …</strong></td>
+<td>Marks previously unread chapters at or below that number as read, but only when the source gives them recognisable chapter numbers</td>
+</tr>
+<tr>
+<td><strong>Track with …</strong></td>
+<td>Creates a local tracker row using the export&#39;s remote id, status, score and dates, where supported</td>
+</tr>
+<tr>
+<td><strong>Note</strong></td>
+<td>Copies the note from the export onto the library entry</td>
+</tr>
+</tbody></table></div>
+<ol start="5">
+<li>Clear any option you do not want, then tap <strong>Import</strong>.</li>
+</ol>
+<p>Hyoukan fetches the entry and its chapter list from the chosen source, adds it to your library, and returns to the session with the row marked <strong>Imported</strong>. The source supplies the real entry&#39;s metadata and chapters; the export shell does not overwrite them.</p>
+<p><strong>Track with …</strong> appears only when the export contains a usable link for a tracker that is logged in. Importing that row does not upload anything. The next tracker refresh adopts the service&#39;s values, and an existing track for the same tracker is not replaced.</p>
+<blockquote class="callout callout-tip"><p class="callout-title">Tip</p>
+<p>Import one or two entries first. Check their editions, chapter numbering and tracking before working through the rest of the session.</p>
+</blockquote>
+<h2 id="step-5-work-through-the-session-at-your-own-pace"><a class="anchor" href="#step-5-work-through-the-session-at-your-own-pace" aria-label="Link to this section">#</a>Step 5 — Work through the session at your own pace</h2>
+<ul>
+<li><strong>Skip this entry</strong> moves a row out of the pending list without adding it. Use <strong>Move back to pending</strong> to reconsider it.</li>
+<li>Long-press a row to open its original series URL in a browser when the export contains one.</li>
+<li>Leave the screen or close Hyoukan at any time. Return through <strong>Settings → Data and storage → Library imports → Import a library export</strong> and select the session.</li>
+<li><strong>Delete import session</strong> removes the session&#39;s checklist but keeps entries already added to your library.</li>
+</ul>
+<p>Moving an imported row back to pending does <strong>not</strong> remove the library entry that was already created. Treat that action as a checklist change, not an undo.</p>
+<p>Categories, custom covers, downloads and volume progress do not come through this flow. Downloaded chapters must be fetched again from the chosen source.</p>
+<h2 id="check-it-worked"><a class="anchor" href="#check-it-worked" aria-label="Link to this section">#</a>Check it worked</h2>
+<p>Pick one imported row and confirm all of the following:</p>
+<ul>
+<li>The session marks it <strong>Imported</strong>, and the title appears in your Hyoukan library.</li>
+<li>Opening the library entry shows details and a chapter list from the source you selected.</li>
+<li>Chapters up to the exported progress are read where their numbers could be recognised.</li>
+<li>Any copied note appears on the entry.</li>
+<li>If you selected tracking, the entry&#39;s tracking sheet shows the expected service without replacing an existing tracker row.</li>
+<li>Skipping alone does not add a title to the library, and skipped rows can be moved back to pending.</li>
+<li>Reopening <strong>Library imports</strong> after an app restart shows the same session and progress.</li>
+</ul>
+<h2 id="if-something-goes-wrong"><a class="anchor" href="#if-something-goes-wrong" aria-label="Link to this section">#</a>If something goes wrong</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>That file is not a readable library export</strong></td>
+<td>Interoperability is off, the file is the wrong format, it is over 256 MiB, or it is damaged</td>
+<td>Enable the required adapters before opening the import screen; use the original completed export and try a fresh copy</td>
+</tr>
+<tr>
+<td>Kototoro, Usagi or Aniyomi files are rejected</td>
+<td><strong>Library interoperability</strong> is off</td>
+<td>Turn it on, then reopen <strong>Library imports</strong>; restart Hyoukan if the import screen was already open</td>
+</tr>
+<tr>
+<td><strong>That export has no entries</strong></td>
+<td>The file is valid but contains no supported library entries</td>
+<td>Recreate the export with a non-empty library</td>
+</tr>
+<tr>
+<td>A search returns nothing useful</td>
+<td>The source is missing or offline, the query is too specific, or another edition has a different title</td>
+<td>Test the source in Browse, broaden the query, change the source filter, or try another configured source</td>
+</tr>
+<tr>
+<td><strong>Could not import this entry</strong></td>
+<td>The selected source could not fetch the entry or its chapters</td>
+<td>Try another result or source; a dead extension or removed series cannot be imported</td>
+</tr>
+<tr>
+<td><strong>Track with …</strong> is missing</td>
+<td>The tracker is logged out or the export has no supported link for it</td>
+<td>Log in under <strong>Settings → Tracking</strong> before opening the entry&#39;s source search</td>
+</tr>
+<tr>
+<td>Read progress is incomplete</td>
+<td>The source uses different or unrecognised chapter numbering</td>
+<td>Check the chapter list and adjust progress manually rather than choosing an edition with different numbering</td>
+</tr>
+<tr>
+<td>Categories, custom covers or downloads are missing</td>
+<td>They are outside this import flow</td>
+<td>Reassign categories and custom covers in Hyoukan and download chapters again from the source</td>
+</tr>
+<tr>
+<td>A title looks right before import but has different details afterwards</td>
+<td>The chosen source now supplies the real metadata</td>
+<td>Expected; if it is the wrong edition, remove that library entry and match the shell to a better result</td>
+</tr>
+</tbody></table></div>
+<h2 id="where-to-go-next"><a class="anchor" href="#where-to-go-next" aria-label="Link to this section">#</a>Where to go next</h2>
+<ul>
+<li><a href="/hyoukan/guide/library-imports/">Library imports</a> — the adapters, session storage and carry-over rules in full.</li>
+<li><a href="/hyoukan/guide/sources/">Sources &amp; extensions</a> — install and troubleshoot the catalogues used for matching.</li>
+<li><a href="/hyoukan/guide/tracking/">Tracking</a> — tracker logins, progress sync and existing-track behaviour.</li>
+<li><a href="/hyoukan/guide/backup-sync/">Backup &amp; sync</a> — restore a Hyoukan backup instead of importing another service&#39;s library.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Page navigation"><a class="pager-link pager-prev" href="/hyoukan/tutorials/typeset-an-epub/"><span class="pager-dir">Previous</span><span class="pager-title">Typeset an EPUB</span></a><a class="pager-link pager-next" href="/hyoukan/tutorials/library-autopilot/"><span class="pager-dir">Next</span><span class="pager-title">Library on autopilot</span></a></nav>
+      <footer class="page-foot">
+        <p>Hyoukan is free and open source under the Apache-2.0 licence. The app hosts no content.</p>
+        <p><a href="https://github.com/PineappleTwilight/pineappletwilight.github.io/edit/main/wiki/tutorials/import-a-library.md" target="_blank" rel="noopener">Edit this page</a> · <a href="https://github.com/PineappleTwilight/hyoukan" target="_blank" rel="noopener">Source code</a> · <a href="/hyoukan/contributing/">Contributing</a></p>
+      </footer>
+    </div>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-heading">On this page</p>
+<ul class="toc-list"><li class="toc-l2"><a href="#what-youll-build">What you'll build</a></li>
+<li class="toc-l2"><a href="#before-you-start">Before you start</a></li>
+<li class="toc-l2"><a href="#step-1-export-your-old-library">Step 1 — Export your old library</a></li>
+<li class="toc-l3"><a href="#mangabaka">MangaBaka</a></li>
+<li class="toc-l3"><a href="#kototoro">Kototoro</a></li>
+<li class="toc-l3"><a href="#usagi">Usagi</a></li>
+<li class="toc-l3"><a href="#aniyomi">Aniyomi</a></li>
+<li class="toc-l2"><a href="#step-2-enable-the-formats-you-need">Step 2 — Enable the formats you need</a></li>
+<li class="toc-l2"><a href="#step-3-start-an-import-session">Step 3 — Start an import session</a></li>
+<li class="toc-l2"><a href="#step-4-match-the-first-entry-to-a-source">Step 4 — Match the first entry to a source</a></li>
+<li class="toc-l2"><a href="#step-5-work-through-the-session-at-your-own-pace">Step 5 — Work through the session at your own pace</a></li>
+<li class="toc-l2"><a href="#check-it-worked">Check it worked</a></li>
+<li class="toc-l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+<li class="toc-l2"><a href="#where-to-go-next">Where to go next</a></li></ul>
+  </aside>
+</div>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search the Hyoukan wiki" hidden>
+  <div class="search-panel">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="Search the wiki…" autocomplete="off" spellcheck="false" aria-label="Search query">
+      <button class="icon-btn" id="search-close" aria-label="Close search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="search-results" id="search-results" aria-live="polite">
+      <p class="search-hint">Type to search 43 pages. Use ↑ ↓ to move and Enter to open.</p>
+    </div>
+  </div>
+</div>
+
+<script>window.HYOUKAN_BASE = "/hyoukan";</script>
+<script>/* Hyoukan wiki — theme, navigation, search, TOC and reading progress. */
+(function () {
+  'use strict';
+
+  var BASE = window.HYOUKAN_BASE || '/hyoukan';
+  var root = document.documentElement;
+
+  // --- Theme ---------------------------------------------------------------
+  var themeBtn = document.getElementById('theme-toggle');
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    try { localStorage.setItem('hyoukan-theme', theme); } catch (e) {}
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+  }
+  setTheme(root.dataset.theme || 'light');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // --- Mobile sidebar ------------------------------------------------------
+  var menuBtn = document.getElementById('menu-btn');
+  var sidebar = document.getElementById('sidebar');
+  var backdrop = document.getElementById('sidebar-backdrop');
+
+  function setMenu(open) {
+    if (!sidebar) return;
+    sidebar.classList.toggle('is-open', open);
+    if (backdrop) backdrop.hidden = !open;
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      setMenu(!sidebar.classList.contains('is-open'));
+    });
+  }
+  if (backdrop) backdrop.addEventListener('click', function () { setMenu(false); });
+  if (sidebar) {
+    sidebar.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setMenu(false);
+    });
+  }
+
+  // --- Reading progress ----------------------------------------------------
+  var progress = document.getElementById('progress-bar');
+  if (progress) {
+    var ticking = false;
+    function updateProgress() {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      progress.style.width = pct.toFixed(2) + '%';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateProgress);
+      }
+    }, { passive: true });
+    updateProgress();
+  }
+
+  // --- TOC scroll spy ------------------------------------------------------
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-list a'));
+  var tocTargets = tocLinks
+    .map(function (link) {
+      var id = decodeURIComponent(link.getAttribute('href').slice(1));
+      var el = document.getElementById(id);
+      return el ? { link: link, el: el } : null;
+    })
+    .filter(Boolean);
+
+  if (tocTargets.length && 'IntersectionObserver' in window) {
+    var visible = new Map();
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) visible.set(entry.target.id, entry.boundingClientRect.top);
+        else visible.delete(entry.target.id);
+      });
+      var best = null;
+      tocTargets.forEach(function (t) {
+        if (visible.has(t.el.id)) {
+          var top = visible.get(t.el.id);
+          if (best === null || top < best.top) best = { top: top, link: t.link };
+        }
+      });
+      if (best) {
+        tocLinks.forEach(function (l) { l.classList.remove('is-active'); });
+        best.link.classList.add('is-active');
+      }
+    }, { rootMargin: '-88px 0px -65% 0px', threshold: [0, 1] });
+    tocTargets.forEach(function (t) { observer.observe(t.el); });
+  }
+
+  // --- Copy code buttons ---------------------------------------------------
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-code';
+    btn.type = 'button';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy code');
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : pre.innerText;
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(area);
+      }
+    });
+    pre.appendChild(btn);
+  });
+
+  // --- Search --------------------------------------------------------------
+  var overlay = document.getElementById('search-overlay');
+  var trigger = document.getElementById('search-trigger');
+  var closeBtn = document.getElementById('search-close');
+  var input = document.getElementById('search-input');
+  var resultsEl = document.getElementById('search-results');
+  var index = null;
+  var loading = null;
+  var selected = -1;
+  var currentResults = [];
+  var lastFocus = null;
+
+  function loadIndex() {
+    if (index) return Promise.resolve(index);
+    if (loading) return loading;
+    loading = fetch(BASE + '/search-index.json', { cache: 'no-cache' })
+      .then(function (res) { return res.json(); })
+      .then(function (data) { index = data; return data; })
+      .catch(function () { index = []; return index; });
+    return loading;
+  }
+
+  function tokenize(q) {
+    return q.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 0; });
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function highlight(text, tokens) {
+    var safe = escapeHtml(text);
+    tokens.forEach(function (token) {
+      if (!token) return;
+      var re = new RegExp('(' + token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+      safe = safe.replace(re, '<mark>$1</mark>');
+    });
+    return safe;
+  }
+
+  function snippet(text, tokens) {
+    if (!text) return '';
+    var lower = text.toLowerCase();
+    var at = -1;
+    for (var i = 0; i < tokens.length; i++) {
+      var p = lower.indexOf(tokens[i]);
+      if (p !== -1 && (at === -1 || p < at)) at = p;
+    }
+    if (at === -1) at = 0;
+    var start = Math.max(0, at - 70);
+    var end = Math.min(text.length, at + 190);
+    return (start > 0 ? '…' : '') + text.slice(start, end).trim() + (end < text.length ? '…' : '');
+  }
+
+  function score(page, tokens) {
+    var title = page.title.toLowerCase();
+    var headings = (page.headings || []).join(' ').toLowerCase();
+    var description = (page.description || '').toLowerCase();
+    var text = (page.text || '').toLowerCase();
+    var total = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      var s = 0;
+      if (title === t) s = 120;
+      else if (title.indexOf(t) === 0) s = 80;
+      else if (title.indexOf(t) !== -1) s = 55;
+      else if (headings.indexOf(t) !== -1) s = 24;
+      else if (description.indexOf(t) !== -1) s = 14;
+      else if (text.indexOf(t) !== -1) s = 6;
+      if (s === 0) return 0;
+
+      // Repeated mentions are a useful relevance hint once the token matches at all.
+      var count = 0;
+      var at = text.indexOf(t);
+      while (at !== -1 && count < 8) {
+        count++;
+        at = text.indexOf(t, at + t.length);
+      }
+      total += s + count;
+    }
+    return total;
+  }
+
+  function renderResults(query) {
+    var tokens = tokenize(query);
+    if (!tokens.length) {
+      resultsEl.innerHTML = '<p class="search-hint">Type to search ' + (index ? index.length : '') +
+        ' pages. Use ↑ ↓ to move and Enter to open.</p>';
+      currentResults = [];
+      selected = -1;
+      return;
+    }
+    if (!index) {
+      resultsEl.innerHTML = '<p class="search-hint">Loading index…</p>';
+      return;
+    }
+    var scored = index.map(function (page) {
+      return { page: page, score: score(page, tokens) };
+    }).filter(function (r) { return r.score > 0; });
+    scored.sort(function (a, b) { return b.score - a.score || a.page.title.localeCompare(b.page.title); });
+    currentResults = scored.slice(0, 18);
+    selected = currentResults.length ? 0 : -1;
+
+    if (!currentResults.length) {
+      resultsEl.innerHTML = '<p class="search-empty">No pages match <strong>' + escapeHtml(query) + '</strong>.</p>';
+      return;
+    }
+
+    resultsEl.innerHTML = currentResults.map(function (r, i) {
+      var p = r.page;
+      return '<a class="search-result' + (i === 0 ? ' is-selected' : '') + '" href="' + p.url + '">' +
+        '<span class="search-result-title">' + highlight(p.title, tokens) +
+        '<span class="search-result-section">' + escapeHtml(p.section || '') + '</span></span>' +
+        '<span class="search-result-text">' + highlight(snippet(p.description || p.text, tokens), tokens) + '</span>' +
+        '</a>';
+    }).join('');
+  }
+
+  function moveSelection(delta) {
+    if (!currentResults.length) return;
+    selected = (selected + delta + currentResults.length) % currentResults.length;
+    Array.prototype.forEach.call(resultsEl.querySelectorAll('.search-result'), function (el, i) {
+      el.classList.toggle('is-selected', i === selected);
+      if (i === selected) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function openSearch() {
+    if (!overlay) return;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    input.value = '';
+    renderResults('');
+    loadIndex().then(function () { renderResults(input.value); });
+    setTimeout(function () { input.focus(); }, 0);
+  }
+
+  function closeSearch() {
+    if (!overlay) return;
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  if (trigger) trigger.addEventListener('click', openSearch);
+  if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+  if (overlay) {
+    overlay.addEventListener('mousedown', function (e) {
+      if (e.target === overlay) closeSearch();
+    });
+  }
+  if (input) {
+    input.addEventListener('input', function () {
+      loadIndex().then(function () { renderResults(input.value); });
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveSelection(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); moveSelection(-1); }
+      else if (e.key === 'Enter') {
+        var link = resultsEl.querySelector('.search-result.is-selected');
+        if (link) { e.preventDefault(); window.location.href = link.getAttribute('href'); }
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === '/' && !typing) {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === 'Escape' && overlay && !overlay.hidden) {
+      closeSearch();
+    }
+  });
+
+  // --- External links get a quiet marker ----------------------------------
+  document.querySelectorAll('.prose a[target="_blank"]').forEach(function (a) {
+    a.setAttribute('rel', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
