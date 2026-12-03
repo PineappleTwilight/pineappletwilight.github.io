@@ -4,7 +4,7 @@ description: The complete guide to Hyoukan — a free, open-source manga and nov
 ---
 
 <section class="hero">
-  <div class="hero-eyebrow">Android 8.0+ · Apache-2.0 · v2.0.0</div>
+  <div class="hero-eyebrow">Android 8.0+ · v2.0.0</div>
   <h1>Every kind of story,<br>one shelf.</h1>
   <p class="lede">Hyoukan is a free, open-source manga and novel reader for Android. It reads image chapters through a hardware-accelerated WebGPU renderer, opens EPUB books as real books, organises a library of thousands, and can translate and upscale pages entirely on your device — with no account and no content hosted by the app.</p>
   <div class="hero-actions">
@@ -36,7 +36,7 @@ description: The complete guide to Hyoukan — a free, open-source manga and nov
   <a class="card" href="/hyoukan/guide/comics/">
     <span class="card-icon">📖</span>
     <span class="card-title">Reading comics</span>
-    <span class="card-text">Pager, webtoon and vertical modes, the WebGPU renderer, gestures and reading settings.</span>
+    <span class="card-text">Pager, long strip and vertical modes, the WebGPU renderer, gestures and reading settings.</span>
   </a>
   <a class="card" href="/hyoukan/guide/books/">
     <span class="card-icon">📚</span>
@@ -47,7 +47,7 @@ description: The complete guide to Hyoukan — a free, open-source manga and nov
 
 ## What Hyoukan is
 
-Hyoukan is a **reader**, not a catalogue. It does not host, index or distribute manga, novels or images. It displays content fetched by **extensions** — small APK packages installed separately, exactly as in Tachiyomi, Mihon and Komikku — or content you already own: local folders, CBZ/CBR archives, EPUB files and a self-hosted Komga server.
+Hyoukan is a **reader**, not a catalogue. It does not host, index or distribute manga, novels or images. Its main use is content you already own: local folders, CBZ/CBR archives, EPUB files and a self-hosted Komga server. It can also display content fetched by **extensions** — small APK packages installed separately, exactly as in Tachiyomi, Mihon and Komikku.
 
 The app is a fork with a long lineage:
 
@@ -57,11 +57,11 @@ Tachiyomi
   └── TachiyomiSY ────┴── Komikku ── Houri ── Hyoukan
 ```
 
-Hyoukan keeps the entire Mihon and TachiyomiSY feature set, carries Komikku's additions, and adds its own work across the reader, the library, translation, upscaling, books, tracking, backup and diagnostics. It is licensed under Apache-2.0; the source lives at [PineappleTwilight/hyoukan](https://github.com/PineappleTwilight/hyoukan).
+Hyoukan keeps the entire Mihon and TachiyomiSY feature set, carries Komikku's additions, and adds its own work across the reader, the library, translation, upscaling, books, tracking, backup and diagnostics. The source lives at [PineappleTwilight/hyoukan](https://github.com/PineappleTwilight/hyoukan).
 
 > [!NOTE]
 >
-> **A note on names.** The project was previously published as **Houri** and before that as **Komikku**. The repository and update channels now use the Hyoukan name. The Android application ID is still `app.houri` so existing installs, backups and library databases continue to resolve; that identifier is an implementation detail, not the product name.
+> **A note on names.** The project is a fork of Komikku — they share a codebase, but Hyoukan has no other connection to Komikku — and was previously published as **Houri**. The repository and update channels now use the Hyoukan name. The Android application ID is still `app.houri` so existing installs, backups and library databases continue to resolve; that identifier is an implementation detail, not the product name.
 
 ## What sets it apart
 
@@ -123,7 +123,6 @@ Hyoukan keeps the entire Mihon and TachiyomiSY feature set, carries Komikku's ad
 | Minimum Android | 8.0 (API 26) |
 | Target / compile SDK | 36 / 37 |
 | Language | Kotlin 2.x, JVM target 17 |
-| Licence | Apache-2.0 |
 
 See [Versions & channels](/hyoukan/reference/versions/) for the full release-channel and signing picture, and [Project history](/hyoukan/reference/history/) for how the fork got here.
 

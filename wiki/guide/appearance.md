@@ -15,7 +15,7 @@ Hyoukan ships named schemes plus a custom one:
 
 | Family | Schemes |
 |---|---|
-| Classic | Tachiyomi, Monochrome, Yin Yang, Yotsuba |
+| Classic | Default, Monochrome, Yin Yang, Yotsuba |
 | Dark and moody | Doom, Matrix, Midnight Dusk, Nord |
 | Soft and pastel | Catppuccin, Cottoncandy, Lavender, Mocha, Strawberry |
 | Vivid | Cloudflare, Green Apple, Sapphire, Tako, Teal Turquoise, Tidal Wave |

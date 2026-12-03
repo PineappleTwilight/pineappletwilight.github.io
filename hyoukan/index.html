@@ -124,7 +124,7 @@
       <article class="prose">
         
         <section class="hero">
-  <div class="hero-eyebrow">Android 8.0+ · Apache-2.0 · v2.0.0</div>
+  <div class="hero-eyebrow">Android 8.0+ · v2.0.0</div>
   <h1>Every kind of story,<br>one shelf.</h1>
   <p class="lede">Hyoukan is a free, open-source manga and novel reader for Android. It reads image chapters through a hardware-accelerated WebGPU renderer, opens EPUB books as real books, organises a library of thousands, and can translate and upscale pages entirely on your device — with no account and no content hosted by the app.</p>
   <div class="hero-actions">
@@ -153,7 +153,7 @@
   <a class="card" href="/hyoukan/guide/comics/">
     <span class="card-icon">📖</span>
     <span class="card-title">Reading comics</span>
-    <span class="card-text">Pager, webtoon and vertical modes, the WebGPU renderer, gestures and reading settings.</span>
+    <span class="card-text">Pager, long strip and vertical modes, the WebGPU renderer, gestures and reading settings.</span>
   </a>
   <a class="card" href="/hyoukan/guide/books/">
     <span class="card-icon">📚</span>
@@ -161,15 +161,15 @@
     <span class="card-text">EPUB and web-novel reading with publisher typography, highlights, footnotes and read-aloud.</span>
   </a>
 </div><h2 id="what-hyoukan-is"><a class="anchor" href="#what-hyoukan-is" aria-label="Link to this section">#</a>What Hyoukan is</h2>
-<p>Hyoukan is a <strong>reader</strong>, not a catalogue. It does not host, index or distribute manga, novels or images. It displays content fetched by <strong>extensions</strong> — small APK packages installed separately, exactly as in Tachiyomi, Mihon and Komikku — or content you already own: local folders, CBZ/CBR archives, EPUB files and a self-hosted Komga server.</p>
+<p>Hyoukan is a <strong>reader</strong>, not a catalogue. It does not host, index or distribute manga, novels or images. Its main use is content you already own: local folders, CBZ/CBR archives, EPUB files and a self-hosted Komga server. It can also display content fetched by <strong>extensions</strong> — small APK packages installed separately, exactly as in Tachiyomi, Mihon and Komikku.</p>
 <p>The app is a fork with a long lineage:</p>
 <pre><code>Tachiyomi
   ├── Mihon ──────────┐
   └── TachiyomiSY ────┴── Komikku ── Houri ── Hyoukan
 </code></pre>
-<p>Hyoukan keeps the entire Mihon and TachiyomiSY feature set, carries Komikku&#39;s additions, and adds its own work across the reader, the library, translation, upscaling, books, tracking, backup and diagnostics. It is licensed under Apache-2.0; the source lives at <a href="https://github.com/PineappleTwilight/hyoukan" target="_blank" rel="noopener">PineappleTwilight/hyoukan</a>.</p>
+<p>Hyoukan keeps the entire Mihon and TachiyomiSY feature set, carries Komikku&#39;s additions, and adds its own work across the reader, the library, translation, upscaling, books, tracking, backup and diagnostics. The source lives at <a href="https://github.com/PineappleTwilight/hyoukan" target="_blank" rel="noopener">PineappleTwilight/hyoukan</a>.</p>
 <blockquote class="callout callout-note"><p class="callout-title">Note</p>
-<p><strong>A note on names.</strong> The project was previously published as <strong>Houri</strong> and before that as <strong>Komikku</strong>. The repository and update channels now use the Hyoukan name. The Android application ID is still <code>app.houri</code> so existing installs, backups and library databases continue to resolve; that identifier is an implementation detail, not the product name.</p>
+<p><strong>A note on names.</strong> The project is a fork of Komikku — they share a codebase, but Hyoukan has no other connection to Komikku — and was previously published as <strong>Houri</strong>. The repository and update channels now use the Hyoukan name. The Android application ID is still <code>app.houri</code> so existing installs, backups and library databases continue to resolve; that identifier is an implementation detail, not the product name.</p>
 </blockquote>
 <h2 id="what-sets-it-apart"><a class="anchor" href="#what-sets-it-apart" aria-label="Link to this section">#</a>What sets it apart</h2>
 <div class="split">
@@ -243,10 +243,6 @@
 <tr>
 <td>Language</td>
 <td>Kotlin 2.x, JVM target 17</td>
-</tr>
-<tr>
-<td>Licence</td>
-<td>Apache-2.0</td>
 </tr>
 </tbody></table></div>
 <p>See <a href="/hyoukan/reference/versions/">Versions &amp; channels</a> for the full release-channel and signing picture, and <a href="/hyoukan/reference/history/">Project history</a> for how the fork got here.</p>

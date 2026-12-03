@@ -11,7 +11,7 @@ This page is the map. Each section links to the guide that covers the feature in
 |---|---|
 | **WebGPU renderer** | Hardware-accelerated page rendering with tiled decoding, smooth transitions and memory-aware scaling. Default on supported devices. |
 | **Pager modes** | Left-to-right, right-to-left and vertical paged reading, with configurable tap zones and page-turn animations. |
-| **Webtoon / long strip** | Continuous vertical scrolling with page splitting, side padding, smart scaling and optional gaps. |
+| **Long strip** | Continuous vertical scrolling with page splitting, side padding, smart scaling and optional gaps. |
 | **Dual-page spreads** | Two pages side by side with deterministic height matching, inversion and a centre margin for foldables. |
 | **HDR pages** | PQ, HLG and UltraHDR content at full brightness with clean SDR tone-mapping. |
 | **Colour grading** | Brightness, contrast, HLG exposure, built-in LUT presets and custom `.cube` / madVR `.3dlut` files. |
@@ -206,7 +206,7 @@ Also: automatic progress updates on read, per-tracker score and status, reading 
 
 | Feature | What it does |
 |---|---|
-| **Named themes** | Tachiyomi, Catppuccin, Cloudflare, Cottoncandy, Doom, Green Apple, Lavender, Matrix, Midnight Dusk, Mocha, Monet, Monochrome, Nord, Sapphire, Strawberry, Tako, Teal Turquoise, Tidal Wave, Yin Yang and Yotsuba, plus a custom scheme. |
+| **Named themes** | Default, Catppuccin, Cloudflare, Cottoncandy, Doom, Green Apple, Lavender, Matrix, Midnight Dusk, Mocha, Monet, Monochrome, Nord, Sapphire, Strawberry, Tako, Teal Turquoise, Tidal Wave, Yin Yang and Yotsuba, plus a custom scheme. |
 | **Dynamic colour** | Cover-based palettes, Material You wallpaper palettes (including below Android 12) and five palette styles. |
 | **Pure black** | AMOLED black dark theme. |
 | **App icon & name** | Six built-in launcher icons and a custom image/name shortcut, with crop or fit. |

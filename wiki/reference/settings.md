@@ -98,7 +98,7 @@ This is the map of **More → Settings**. Rows are grouped as they appear; a row
 
 **Display**
 
-- **Default reading mode** — LTR, RTL, vertical, webtoon, continuous vertical.
+- **Default reading mode** — LTR, RTL, vertical, long strip, long strip with gaps.
 - **Default rotation** — free, portrait, landscape, locked.
 - **Background color** — black, gray, white, auto.
 - **Fullscreen**.

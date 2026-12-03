@@ -45,9 +45,9 @@ The onboarding flow covers the essentials and nothing else:
 
 1. **Theme** — light, dark, system, or one of the named colour schemes.
 2. **Storage** — choose the folder used for downloads, backups and the local source.
-3. **Permissions** — notifications, battery-optimisation exemption and, if you plan to use the legacy installers, install unknown apps.
-4. **Guides** — a short tour of where things live.
-5. **Achievements** — opt in only after onboarding. Nothing unlocks before you explicitly decide to have them.
+3. **Achievements** — opt in only after onboarding. Nothing unlocks before you explicitly decide to have them.
+4. **Permissions** — notifications, battery-optimisation exemption and, if you plan to use the legacy installers, install unknown apps.
+5. **Guides** — optional shortcuts: a getting-started guide for new users and **Restore backup** for returning users. Neither is required to finish.
 
 After onboarding you land on an empty **Library**.
 
@@ -78,9 +78,9 @@ The **Private installer** is recommended: it needs no install permission and ver
 
 ## Find something to read
 
-- **Browse** a source: **Browse → Sources → (source) → Browse**, then search or page through the catalogue.
+- **Browse** a source: **Browse → Sources → (source)**, then search or page through the catalogue.
 - **Global search** searches every enabled source at once from the Browse tab.
-- **Add to library** from a series page. Choose categories, and optionally fetch metadata and chapters immediately.
+- **Add to library** from a series page. Choose categories, and optionally fetch chapters immediately — metadata is fetched as soon as you open the series.
 - **Local content**: put folders or archives in the local source directory and refresh **Browse → Sources → Local source**.
 
 Your library is the centre of the app: it aggregates chapters, download state, tracking, reading progress and categories. See [Library & categories](/hyoukan/guide/library/).

@@ -22,8 +22,8 @@ The bottom buttons are configurable in **Settings → Reader → Reader bottom b
 | **Left to right (pager)** | One page at a time, advancing left to right |
 | **Right to left (pager)** | One page at a time, advancing right to left — the usual manga direction |
 | **Vertical (pager)** | Paged vertically |
-| **Webtoon** | Continuous vertical scroll, page by page |
-| **Continuous vertical** | Continuous vertical scroll with no gaps, built for long strips |
+| **Long strip** | Continuous vertical scroll, page by page |
+| **Long strip with gaps** | Continuous vertical scroll with gaps between pages, built for long strips |
 | **Default** | Resolves to the entry's or category's configured mode |
 
 **Automatic webtoon detection** can switch an entry to the continuous viewer when its pages look like a long strip. The **Auto Webtoon Mode** setting controls whether this is allowed.
