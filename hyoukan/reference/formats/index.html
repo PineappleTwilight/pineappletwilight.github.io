@@ -193,7 +193,7 @@
 <pre><code>Local source root/
   Series Name/
     cover.jpg                 # optional cover
-    details.json              # optional metadata
+    details.json              # optional metadata (deprecated)
     ComicInfo.xml             # optional ComicInfo metadata
     Chapter 1/
       001.jpg
@@ -211,7 +211,7 @@
 <ul>
 <li>Supported image files become pages, sorted naturally by name.</li>
 <li><code>cover.jpg</code>, <code>cover.png</code>, <code>cover.webp</code> are recognised as the cover.</li>
-<li><code>details.json</code> is read when present.</li>
+<li><code>details.json</code> is <strong>deprecated</strong>; see <a href="#details-json"><code>details.json</code></a>. It is read when no <code>ComicInfo.xml</code> is present, then converted to <code>ComicInfo.xml</code> and removed.</li>
 <li><code>ComicInfo.xml</code> is read for title, series, volume, summary, writer, artist and publishing status.</li>
 <li>Hidden folders are ignored unless the setting is enabled.</li>
 <li>A folder whose chapters are <strong>all</strong> books (<code>.epub</code>, <code>.fb2</code>, <code>.txt</code>) is a book series; a mixed folder is a comic.</li>
@@ -219,17 +219,19 @@
 <li>A single <code>.epub</code>, <code>.fb2</code> or <code>.txt</code> file can stand as its own local-source entry. Files imported through <strong>Settings → Book reading → Import books</strong> are copied into one new local-source folder and matched by file name, case-insensitively; the MIME type is ignored.</li>
 </ul>
 <h3 id="detailsjson"><a class="anchor" href="#detailsjson" aria-label="Link to this section">#</a><code>details.json</code></h3>
+<blockquote class="callout callout-warning"><p class="callout-title">Warning</p>
+<p><code>details.json</code> in a local series is <strong>deprecated</strong>. It is still read when no <code>ComicInfo.xml</code> is present, its fields are applied, and it is then converted to <code>ComicInfo.xml</code> and removed; <code>ComicInfo.xml</code> takes precedence. Prefer <code>ComicInfo.xml</code>, and expect <code>details.json</code> support to be removed.</p>
+</blockquote>
 <pre><code class="language-json">{
   &quot;title&quot;: &quot;Series Name&quot;,
   &quot;author&quot;: &quot;Author Name&quot;,
   &quot;artist&quot;: &quot;Artist Name&quot;,
   &quot;description&quot;: &quot;A short description.&quot;,
   &quot;genre&quot;: [&quot;Action&quot;, &quot;Adventure&quot;],
-  &quot;status&quot;: &quot;Ongoing&quot;,
-  &quot;thumbnailUrl&quot;: &quot;https://example.com/cover.jpg&quot;
+  &quot;status&quot;: 1
 }
 </code></pre>
-<p><code>status</code> accepts <code>Ongoing</code>, <code>Completed</code>, <code>Licensed</code>, <code>Publishing finished</code>, <code>Cancelled</code> or <code>On hiatus</code>.</p>
+<p><code>status</code> is an integer status code: <code>0</code> unknown, <code>1</code> ongoing, <code>2</code> completed, <code>3</code> licensed, <code>4</code> publishing finished, <code>5</code> cancelled or <code>6</code> on hiatus. Unknown keys are ignored.</p>
 <h3 id="comicinfoxml"><a class="anchor" href="#comicinfoxml" aria-label="Link to this section">#</a><code>ComicInfo.xml</code></h3>
 <p>ComicInfo is the ComicRack schema. Hyoukan reads the common fields (<code>Title</code>, <code>Series</code>, <code>Number</code>, <code>Volume</code>, <code>Summary</code>, <code>Writer</code>, <code>Penciller</code>, <code>Publisher</code>, <code>PublishingStatus</code>, <code>Year</code>, <code>Month</code>, <code>Day</code>, <code>Genre</code>, <code>Tags</code>). It is also written into encrypted archives with random padding as an anti-fingerprint measure.</p>
 <h3 id="fb2-and-txt-conversion"><a class="anchor" href="#fb2-and-txt-conversion" aria-label="Link to this section">#</a>FB2 and TXT conversion</h3>

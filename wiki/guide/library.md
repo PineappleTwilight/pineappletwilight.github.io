@@ -176,7 +176,7 @@ The local source presents folders as entries:
 Hyoukan/local/
   Series Name/
     cover.jpg
-    details.json          (optional metadata)
+    details.json          (optional metadata, deprecated)
     ComicInfo.xml         (optional metadata)
     Chapter 1/
       001.jpg

@@ -225,7 +225,7 @@ The local source is an in-repo implementation of the same interfaces. It reads:
 - folders of images;
 - CBZ/CBR/ZIP/RAR/7z archives;
 - EPUB files (as books or as image chapters);
-- optional `cover.jpg`, `details.json` and `ComicInfo.xml`.
+- optional `cover.jpg` and `ComicInfo.xml`; `details.json` is deprecated.
 
 See [Files & formats](/hyoukan/reference/formats/#local-source) for the folder layout.
 

@@ -113,7 +113,7 @@ The local source is the only way to read files you already own without a server.
 
 - Add a folder from **Browse → Sources → Local source → Settings**.
 - Each subfolder becomes an entry; each file or subfolder inside it becomes a chapter.
-- `cover.jpg`, `details.json` and `ComicInfo.xml` are read when present.
+- `cover.jpg` and `ComicInfo.xml` are read when present; `details.json` is deprecated.
 - Hidden folders are ignored unless **Settings → Browse → Local source hidden folders** is on.
 - `.epub`, `.fb2` and `.txt` files become book chapters; a folder containing only books is detected as a book series. FB2/TXT conversion arrived in 2.0.0.
 - CBZ, CBR, ZIP, RAR and 7z archives are read through the native archive layer.

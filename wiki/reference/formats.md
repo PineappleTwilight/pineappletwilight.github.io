@@ -38,7 +38,7 @@ The local source reads a folder you choose. Each immediate subfolder is an entry
 Local source root/
   Series Name/
     cover.jpg                 # optional cover
-    details.json              # optional metadata
+    details.json              # optional metadata (deprecated)
     ComicInfo.xml             # optional ComicInfo metadata
     Chapter 1/
       001.jpg
@@ -57,7 +57,7 @@ Rules:
 
 - Supported image files become pages, sorted naturally by name.
 - `cover.jpg`, `cover.png`, `cover.webp` are recognised as the cover.
-- `details.json` is read when present.
+- `details.json` is **deprecated**; see [`details.json`](#details-json). It is read when no `ComicInfo.xml` is present, then converted to `ComicInfo.xml` and removed.
 - `ComicInfo.xml` is read for title, series, volume, summary, writer, artist and publishing status.
 - Hidden folders are ignored unless the setting is enabled.
 - A folder whose chapters are **all** books (`.epub`, `.fb2`, `.txt`) is a book series; a mixed folder is a comic.
@@ -66,6 +66,10 @@ Rules:
 
 ### `details.json`
 
+> [!WARNING]
+>
+> `details.json` in a local series is **deprecated**. It is still read when no `ComicInfo.xml` is present, its fields are applied, and it is then converted to `ComicInfo.xml` and removed; `ComicInfo.xml` takes precedence. Prefer `ComicInfo.xml`, and expect `details.json` support to be removed.
+
 ```json
 {
   "title": "Series Name",
@@ -73,12 +77,11 @@ Rules:
   "artist": "Artist Name",
   "description": "A short description.",
   "genre": ["Action", "Adventure"],
-  "status": "Ongoing",
-  "thumbnailUrl": "https://example.com/cover.jpg"
+  "status": 1
 }
 ```
 
-`status` accepts `Ongoing`, `Completed`, `Licensed`, `Publishing finished`, `Cancelled` or `On hiatus`.
+`status` is an integer status code: `0` unknown, `1` ongoing, `2` completed, `3` licensed, `4` publishing finished, `5` cancelled or `6` on hiatus. Unknown keys are ignored.
 
 ### `ComicInfo.xml`
 
